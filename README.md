@@ -107,7 +107,7 @@ flowchart LR
     T --> IR["👀 Implementation Review"]
     IR --> UX["🎨 Revisão da interface implementada<br/>$ux-ui quando aplicável"]
     UX --> REV["🔒 Security / Observability Review"]
-    REV --> MAIN["🔀 Reintegração na main<br/>$reintegrar-main"]
+    REV --> MAIN["🔀 MR para a main<br/>$reintegrar-main"]
     MAIN --> VAL["✅ Validation Report<br/>$validate-delivery"]
     VAL --> D["🚀 Entrega"]
 ```
@@ -180,7 +180,7 @@ Alguns princípios que o harness impõe em `AGENTS.md`:
 | `$observability-review` | Logs, métricas, capacidade de diagnóstico em produção |
 | `$generate-tests` | Plano de testes unitários, integração, E2E e regressão |
 | `$implementation-review` | Qualidade técnica do código entregue |
-| `$reintegrar-main` | Reintegra a entrega na `main` e publica em `origin/main` |
+| `$reintegrar-main` | Atualiza a branch da entrega com a `main` e abre o MR (o merge é seu) |
 | `$validate-delivery` | Confronta PRD × código entregue, item por item |
 
 † Skills públicas de [Matt Pocock](https://github.com/mattpocock/skills), incluídas quase verbatim.

@@ -139,7 +139,7 @@ SECURITY REVIEW ($security-review)
   ↓
 OBSERVABILITY REVIEW ($observability-review)
   ↓
-REINTEGRAÇÃO NA MAIN ($reintegrar-main)
+MR PARA A MAIN ($reintegrar-main)
   ↓
 VALIDAÇÃO PRD × ENTREGA ($validate-delivery)
   ↓
@@ -293,10 +293,10 @@ Nenhuma entrega é considerada concluída sem:
 * Testes implementados e executados
 * Reviews aprovadas (implementação, segurança, observabilidade)
 * Validation Report aprovado
-* Quando uma branch tiver sido criada para a entrega, seu conteúdo final mesclado na `main` antes da conclusão
-* A `main` resultante enviada ao repositório remoto com `git push origin main`
+* A entrega numa branch própria, atualizada com a `origin/main` e enviada ao remoto
+* Um MR aberto da branch de entrega para a `main`, com o Validation Report incluído
 
-Após a conclusão de qualquer entrega, o agente sempre realiza o push das alterações para o branch remoto correspondente, salvo pedido explícito em contrário.
+O agente nunca faz merge nem push na `main`: o merge do MR é a aprovação do solicitante. Após a conclusão de qualquer entrega, o agente sempre envia a branch de entrega ao remoto, salvo pedido explícito em contrário.
 
 ### Reintegração Obrigatória de Código
 
@@ -306,10 +306,8 @@ Ao final de qualquer trabalho que tenha alterado código ou artefato de governan
 2. integrar a `origin/main` na branch de entrega e resolver eventuais conflitos (`$resolving-merge-conflicts`);
 3. executar novamente as validações proporcionais quando a integração alterar arquivos da entrega;
 4. commitar e enviar a branch de entrega ao remoto;
-5. trocar para a `main`, mesclar a branch de entrega (fast-forward quando possível) e resolver conflitos, se houver;
-6. executar novamente as validações proporcionais se o merge introduzir resolução de conflitos;
-7. enviar a `main` resultante para `origin/main` com `git push origin main`;
-8. registrar no Validation Report a branch de origem, o SHA final da `main`, o tipo de merge e a evidência do push.
+5. abrir o MR da branch de entrega para a `main` (ou atualizar o MR já aberto);
+6. registrar no Validation Report a branch de entrega, o SHA de `origin/main` usado, o SHA enviado e o link do MR.
 
 Alterações externas à entrega atual não impedem essa reintegração. Elas ficam fora do staging/commit e são listadas na Validation Report como pendências.
 

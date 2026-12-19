@@ -85,7 +85,7 @@ Os temas obrigatórios a cobrir (adapte a ordem e o agrupamento ao que fizer sen
 
 * O fluxo completo descrito em `AGENTS.md` (Intent → PRD → Impact Analysis → Architecture Review → Business Review → Tickets → Implementação → Testes → Reviews → Reintegração → Validação) deve valer para toda mudança, ou o usuário quer um modo simplificado por padrão para este projeto (ex.: só para mudanças grandes)? Registrar a decisão — o padrão recomendado é: fluxo completo para funcionalidades novas e mudanças arquiteturais, fluxo simplificado (Intent leve → PRD leve → implementação → testes → validação) para bugs pequenos, conforme a Matriz de Decisão do `AGENTS.md`.
 * Rastreador de tickets: arquivos locais em `.scratch/` (padrão) ou um tracker real (GitHub Issues, Linear, etc.)? Isso configura `$to-tickets`.
-* Convenção de branch e regra de merge na `main` (branch protegida? PR obrigatório? push direto liberado?).
+* Convenção de branch e como abrir o MR para a `main` (ferramenta ou comando, quem revisa). A entrega sempre termina em MR; o agente não faz push nem merge na `main`.
 * Existe alguma regra sobre versionamento de credenciais/segredos neste repositório que deva ser deixada explícita em `AGENTS.md` (ex.: "credenciais podem ser versionadas em arquivo local X, nunca remover")?
 
 Investigue via ferramentas (não pergunte) qualquer coisa que já esteja visível no repositório — por exemplo, se já existe um `package.json` com scripts de teste, leia-o em vez de perguntar "qual é o comando de teste?".

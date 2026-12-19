@@ -1,6 +1,6 @@
 ---
 name: reintegrar-main
-description: "Integra uma entrega na main e publica origin/main, preservando pendências externas do worktree. Use ao encerrar uma entrega versionável, depois dos testes e reviews, antes do Validation Report."
+description: "Atualiza a branch da entrega com a origin/main, envia a branch e abre um MR para a main, preservando pendências externas do worktree. Use ao encerrar uma entrega versionável, depois dos testes e reviews, antes do Validation Report. O merge é do solicitante."
 ---
 
 # Skill: Reintegrar Main
@@ -9,7 +9,7 @@ Use esta skill depois dos testes e das reviews de implementação/segurança/obs
 
 ## Resultado obrigatório
 
-As alterações da entrega atual pertencem à `main` local e a `origin/main`. Pendências externas ao escopo são preservadas, não entram no commit e são registradas no Validation Report.
+A entrega atual está numa branch própria, atualizada com a `origin/main`, enviada ao remoto e com um MR (merge request; pull request no GitHub) aberto para a `main`. O agente nunca faz merge nem push na `main`: o merge do MR é a aprovação do solicitante. Pendências externas ao escopo são preservadas, não entram no commit e são registradas no Validation Report.
 
 ## Delimitar o escopo
 
@@ -18,27 +18,32 @@ As alterações da entrega atual pertencem à `main` local e a `origin/main`. Pe
 3. Nunca usar `git add .`, `git commit -a` ou glob amplo. Adicionar ao índice somente caminhos pertencentes à Intent.
 4. Não remover, substituir, rotacionar ou mascarar credenciais/configurações existentes. Quando valores forem versionados por orientação do projeto (ver `AGENTS.md`), não os exibir em comandos, logs ou relatórios.
 
-## Sincronizar e integrar
+## Sincronizar e abrir o MR
 
 1. Executar `git fetch --prune origin` e registrar o SHA de `origin/main`.
-2. Se a entrega estiver em branch própria, integrar a `origin/main` atual nessa branch. Em caso de conflito, executar `$resolving-merge-conflicts`, rastreando cada hunk à sua Intent/PRD e rodando novamente as validações afetadas.
-3. Commitar e enviar somente a entrega.
-4. Integrar a branch na `main`, validar conflitos, executar novamente as validações proporcionais quando necessário e executar `git push origin main`.
-5. Se a entrega foi feita diretamente na `main` (projetos pequenos, sem branch protegida — ver decisão do bootstrap em `AGENTS.md`), commitar somente seus arquivos e enviar `git push origin main`.
+2. Se a entrega não estiver em branch própria, criar uma (`git switch -c <branch>`) seguindo a convenção registrada no bootstrap em `AGENTS.md`. Nunca commitar a entrega na `main`.
+3. Integrar a `origin/main` atual na branch. Em caso de conflito, executar `$resolving-merge-conflicts`, rastreando cada hunk à sua Intent/PRD e rodando novamente as validações afetadas.
+4. Commitar somente a entrega e enviar a branch com `git push -u origin <branch>`.
+5. Abrir o MR da branch para a `main` com a ferramenta registrada no bootstrap (ex.: `glab mr create`, `gh pr create` ou as push options do GitLab `-o merge_request.create -o merge_request.target=main`). O título e a descrição citam a Intent e listam os arquivos alterados. Se a branch já tiver MR aberto, o push o atualiza: não abrir outro.
+6. Se não for possível abrir o MR (sem ferramenta, permissão ou remoto), parar com a branch enviada e informar o solicitante. Nunca contornar com push ou merge na `main`.
 
-Se a integração com a `origin/main` ou o merge na `main` local alterar a experiência validada, repetir `$ux-ui` e os testes afetados no candidato final antes de enviar a `main`. Em caso de achado no escopo, tratar a correção na branch de entrega e repetir as verificações afetadas.
+Se a integração com a `origin/main` alterar a experiência validada, repetir `$ux-ui` e os testes afetados na branch antes de abrir o MR. Em caso de achado no escopo, corrigir na mesma branch e repetir as verificações afetadas.
+
+## Depois de abrir o MR
+
+O Validation Report (`$validate-delivery`) é commitado na mesma branch e enviado com novo push, para entrar no MR. Achados da revisão do MR e conflitos causados por avanço da `main` são tratados na mesma branch, repetindo a integração e as validações afetadas.
 
 ## Worktree com pendências externas
 
-Pendências externas não bloqueiam esta etapa. Se impedirem checkout/merge na cópia principal, usar um worktree temporário criado a partir de `origin/main` para a integração, sem mover, apagar ou stashear alterações externas. Remover apenas o worktree temporário criado por esta execução após a integração bem-sucedida.
+Pendências externas não bloqueiam esta etapa. Se impedirem trocar de branch na cópia principal, usar um worktree temporário criado a partir de `origin/main` para montar a branch de entrega, sem mover, apagar ou stashear alterações externas. Remover apenas o worktree temporário criado por esta execução, depois do último push da entrega.
 
 ## Evidência
 
 Atualizar o Validation Report com:
 
-* branch de origem e SHA de `origin/main` usado;
-* tipo de integração e SHA final da `main`;
-* resultado de `git push origin main`;
+* branch de entrega e SHA de `origin/main` usado na integração;
+* SHA enviado e resultado do `git push` da branch;
+* link do MR e branch de destino (`main`);
 * arquivos/itens externos ainda pendentes, identificados como fora do escopo.
 
-Não aprovar a entrega sem evidência de que suas alterações foram publicadas em `origin/main`.
+Não aprovar a entrega sem evidência de que a branch foi enviada e de que o MR está aberto para a `main`. Para o agente, a entrega termina com o MR aberto; o merge e a publicação na `main` são do solicitante.
