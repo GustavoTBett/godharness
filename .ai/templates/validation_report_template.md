@@ -200,21 +200,19 @@ Registrar a versão revisada, o ambiente, as telas ou rotas, o perfil e os cená
 
 ---
 
-# Reintegração na Main
+# MR para a Main
 
 ## Branch de Entrega
 
 ## Main de Origem (SHA de `origin/main` usado para sincronizar)
 
-## Tipo de Integração
-
-* Fast-forward / Merge commit / Alteração direta na main
-
-## SHA Final da Main
-
-## Evidência de Publicação (`git push origin main`)
+## SHA Enviado e Evidência do Push da Branch
 
 * Sucesso / Falha — Observações.
+
+## Link do MR
+
+* Destino: `main`. O merge é do solicitante.
 
 ---
 
@@ -294,8 +292,8 @@ Listar qualquer divergência entre Intent, PRD e código.
 * [ ] Multi-tenancy validada quando aplicável
 * [ ] Segurança validada
 * [ ] Validation Report aprovado
-* [ ] Branch de entrega mesclada na `main`, quando aplicável
-* [ ] `origin/main` publicada com a integração final, quando aplicável
+* [ ] Branch de entrega atualizada com a `origin/main` e enviada
+* [ ] MR aberto para a `main`
 * [ ] Pendências externas registradas ou ausência confirmada
 
 ---

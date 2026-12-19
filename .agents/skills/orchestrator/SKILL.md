@@ -58,7 +58,7 @@ Security Review ($security-review)
   ↓
 Observability Review ($observability-review)
   ↓
-Reintegração na main ($reintegrar-main)
+MR para a main ($reintegrar-main)
   ↓
 Validation Report ($validate-delivery)
   ↓
@@ -140,9 +140,9 @@ Executar `$implementation-review`. Quando a entrega afetar a interface, acionar 
 
 Em seguida, executar `$security-review` e `$observability-review`, nesta ordem.
 
-## Etapa 13 — Reintegração na Main
+## Etapa 13 — MR para a Main
 
-Executar `$reintegrar-main`. A entrega deve estar em `main` e `origin/main`. Pendências externas ao escopo não bloqueiam a etapa, mas ficam fora do commit e constam no relatório final.
+Executar `$reintegrar-main`. A entrega deve estar numa branch atualizada com a `origin/main`, enviada ao remoto e com MR aberto para a `main`. O merge é do solicitante. Pendências externas ao escopo não bloqueiam a etapa, mas ficam fora do commit e constam no relatório final.
 
 Se a integração mudar a experiência validada, repetir `$ux-ui` e os testes afetados no candidato final antes de enviar a `main`.
 
@@ -158,7 +158,7 @@ RF não implementado, RN não implementada, build falhou, testes falharam, segur
 
 ## Critérios de Aprovação
 
-Intent atendida, PRD atendido, impactos avaliados, ADR criado quando necessário, build executado, testes executados, todas as reviews aprovadas, Validation Report aprovado, branch de entrega mesclada na `main` quando houver branch própria, `origin/main` enviada com o merge final.
+Intent atendida, PRD atendido, impactos avaliados, ADR criado quando necessário, build executado, testes executados, todas as reviews aprovadas, Validation Report aprovado, branch de entrega atualizada com a `origin/main` e enviada, MR aberto para a `main` com o Validation Report.
 
 ---
 
