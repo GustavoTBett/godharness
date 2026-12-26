@@ -28,7 +28,11 @@ Relatório que falta reprova. "Não olhei" nunca vira "está tudo bem".
 4. Proteja no repositório: `.gitlab-ci.yml`, `config/` e `conferir`. São as peças que só uma pessoa muda.
 5. No GitLab: "Pipelines must succeed" ligado e "Skipped pipelines are considered successful" desligado.
 
-Localmente, `./conferir` roda o mesmo que a CI. O runner precisa de Docker disponível para o job se houver Testcontainers.
+Localmente, `./conferir` roda o mesmo que a CI.
+
+**Banco e navegador nos testes** vêm do Testcontainers, então a imagem do job não muda, mas o runner precisa montar o socket do Docker no job. Se o Docker do runner for **sem root**, ponha também no
+`config.toml` dele `network_mode = "host"` (ali é a rede interna daquele Docker, não a da máquina) e `environment = ["TESTCONTAINERS_HOST_OVERRIDE=127.0.0.1", "TESTCONTAINERS_DOCKER_SOCKET_OVERRIDE=/run/user/<uid>/docker.sock"]`.
+Sem isso o primeiro teste com contêiner trava. Conferido em 26/12/2026 com Testcontainers 2.0.5.
 
 ## Projeto que não é um app Java
 Inclua só o [`geral.yml`](geral.yml) (segredos e scripts) e acrescente um job com a prova que faz sentido ali. A ideia da mutação vale para qualquer projeto: estrague de propósito e veja se alguém percebe.

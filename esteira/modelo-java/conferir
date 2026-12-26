@@ -9,5 +9,6 @@ curl -fsS "https://raw.githubusercontent.com/GustavoTBett/godharness/$versao/est
 rm -rf target/pit-reports osv.json
 ./mvnw -B -ntp -q verify org.cyclonedx:cyclonedx-maven-plugin:2.9.1:makeBom -DoutputFormat=json -DoutputName=bom
 [ "${1:-}" = --sem-mutacao ] || ./mvnw -B -ntp -q -Pmutacao test-compile org.pitest:pitest-maven:mutationCoverage
-docker run --rm -u "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD:/p" -w /p ghcr.io/google/osv-scanner:v2.8.1 scan source --lockfile target/bom.json --all-packages --format json --output-file osv.json || [ $? -eq 1 ]
+# O resultado sai pela saída padrão porque no Docker sem root o contêiner não consegue gravar na pasta. Sai com 1 quando acha qualquer falha; o juiz decide.
+docker run --rm -v "$PWD:/p:ro" ghcr.io/google/osv-scanner:v2.8.1 scan source --lockfile /p/target/bom.json --all-packages --format json > osv.json || [ $? -eq 1 ]
 python3 "$juiz" .
