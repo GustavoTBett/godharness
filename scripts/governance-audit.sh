@@ -4,6 +4,8 @@
 # Sai com codigo != 0 se encontrar qualquer inconsistencia.
 
 set -euo pipefail
+# O comm exige a mesma ordem do sort, e ela muda com o idioma do sistema.
+export LC_ALL=C
 cd "$(dirname "$0")/.."
 
 usage() {

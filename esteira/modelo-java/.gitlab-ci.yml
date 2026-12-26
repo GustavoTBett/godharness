@@ -1,0 +1,6 @@
+# As regras ficam fora deste repositório, numa versão fixa: quem escreve o código não muda quem o julga.
+# Para atualizar, troque os dois commits abaixo pelo mais novo do godharness.
+include:
+  - remote: "https://raw.githubusercontent.com/GustavoTBett/godharness/VERSAO/esteira/java.yml"
+    inputs:
+      versao: "VERSAO"
