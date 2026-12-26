@@ -70,3 +70,30 @@ julgamento:
     - wget -q -O /tmp/conferir.py "$ESTEIRA/conferir.py"
     - python3 /tmp/conferir.py .
   coverage: '/Cobertura de linhas: (\d+\.\d+)%/'
+
+# Painel no SonarQube, depois do merge. Não barra nada: quem julga é o julgamento. Só existe no projeto que tem as duas variáveis.
+# Só na branch principal: a edição Community guarda uma branch só, e analisar um MR apagaria o resultado dela.
+sonar:
+  extends: .maven
+  stage: julgamento
+  needs: [testes]
+  timeout: 15 minutes
+  allow_failure: true
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $SONAR_HOST_URL && $SONAR_TOKEN
+  variables:
+    GIT_DEPTH: "0"      # sem o histórico, o Sonar não sabe o que é código novo
+    SONAR_USER_HOME: "$CI_PROJECT_DIR/.sonar"
+  cache:
+    - key:
+        files: [pom.xml]
+      paths: [.m2/]
+    - key: sonar
+      paths: [.sonar/cache/]
+  script:
+    # Só compila. Os testes não rodam de novo: o Sonar lê os relatórios que vieram do job testes.
+    # skipJreProvisioning: usa o Java da imagem, em vez de baixar outro do SonarQube.
+    - >-
+      ./mvnw -B -ntp test-compile org.sonarsource.scanner.maven:sonar-maven-plugin:5.9.0.7382:sonar
+      -Dsonar.scanner.skipJreProvisioning=true
+      "-Dsonar.projectKey=$CI_PROJECT_NAME" "-Dsonar.projectName=$CI_PROJECT_NAME"
