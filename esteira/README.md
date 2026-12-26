@@ -35,6 +35,17 @@ Localmente, `./conferir` roda o mesmo que a CI.
 `config.toml` dele `network_mode = "host"` (ali é a rede interna daquele Docker, não a da máquina) e `environment = ["TESTCONTAINERS_HOST_OVERRIDE=127.0.0.1", "TESTCONTAINERS_DOCKER_SOCKET_OVERRIDE=/run/user/<uid>/docker.sock"]`.
 Sem isso o primeiro teste com contêiner trava. Conferido em 26/12/2026 com Testcontainers 2.0.5.
 
+## Painel no SonarQube (opcional)
+O job `sonar` manda cada `main` para um SonarQube: histórico, code smells e cobertura linha a linha. **Ele não aprova nem reprova nada.** A edição Community só guarda uma branch, então ele só vê o código
+depois do merge. Quem barra antes é o julgamento.
+
+Para ligar:
+1. No SonarQube, crie um projeto local com a chave igual ao nome do repositório no GitLab, a branch `main` e um token de análise **desse projeto**.
+2. No GitLab, em Settings → CI/CD → Variables, crie `SONAR_HOST_URL` e `SONAR_TOKEN`, as duas protegidas e o token também mascarado.
+
+Sem as duas variáveis o job nem aparece. O token fica ao alcance de qualquer código que rode na `main`, por isso ele só pode servir para enviar análise de um projeto.
+Se o job falhar, o pipeline continua aprovado, só com um aviso amarelo.
+
 ## Projeto que não é um app Java
 Inclua só o [`geral.yml`](geral.yml) (segredos e scripts) e acrescente um job com a prova que faz sentido ali. A ideia da mutação vale para qualquer projeto: estrague de propósito e veja se alguém percebe.
 
