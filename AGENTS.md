@@ -256,6 +256,10 @@ Acionar `$ub-mode` antes e durante a escrita ou alteração de código, seguindo
 
 Toda entrega gera `intent/<slug>_validation_report.md`, usando `.ai/templates/validation_report_template.md`, via `$validate-delivery`. A validação confronta PRD × Código Implementado, item por item.
 
+### Antes de Publicar
+
+Antes da primeira publicação, antes de começar a cobrar ou quando a entrega coletar dado pessoal novo ou usar serviço de terceiros novo, aplicar [`docs/antes-de-publicar.md`](docs/antes-de-publicar.md). Cada item termina com evidência ou com o motivo de não se aplicar. Item sem resposta bloqueia a publicação, que é sempre decisão do solicitante.
+
 ---
 
 ## Auditoria de Governança
