@@ -27,6 +27,7 @@ Relatório que falta reprova. "Não olhei" nunca vira "está tudo bem".
 3. No `.gitlab-ci.yml`, troque os dois `VERSAO` pelo commit mais novo deste repositório.
 4. Proteja no repositório: `.gitlab-ci.yml`, `config/` e `conferir`. São as peças que só uma pessoa muda.
 5. No GitLab: "Pipelines must succeed" ligado e "Skipped pipelines are considered successful" desligado.
+6. Se o projeto vai ao ar, crie já a issue com a lista de [`antes-de-publicar.md`](../docs/antes-de-publicar.md), bloqueando a de publicação. A CI não vê nada daquilo.
 
 Localmente, `./conferir` roda o mesmo que a CI.
 

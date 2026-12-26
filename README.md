@@ -87,6 +87,7 @@ CLAUDE.md                      # ponteiro para AGENTS.md (compat. Claude Code)
 └── (skills de Matt Pocock — ver abaixo)
 
 esteira/                       # CI pronta para projetos que a IA toca sozinha (GitLab + Java)
+docs/antes-de-publicar.md      # o que todo projeto precisa ter antes de ir ao ar (privacidade, acessibilidade, backup...)
 docs/adr/                      # Architecture Decision Records + índice
 intent/                        # Intent, PRD, análises e relatórios de cada entrega
 scripts/governance-audit.sh    # audita a consistência da governança do repo
