@@ -1,0 +1,72 @@
+# Esteira do God Harness para Java com Maven. Já traz a parte geral. Como usar: esteira/README.md.
+spec:
+  inputs:
+    versao:
+      description: commit do godharness de onde sai tudo, para o projeto não mudar de regra sozinho
+---
+include:
+  - remote: "https://raw.githubusercontent.com/GustavoTBett/godharness/$[[ inputs.versao ]]/esteira/geral.yml"
+    inputs:
+      versao: $[[ inputs.versao ]]
+
+.maven:
+  stage: testes
+  needs: []
+  image: maven:3.9-eclipse-temurin-21
+  variables:
+    MAVEN_USER_HOME: "$CI_PROJECT_DIR/.m2"
+    MAVEN_OPTS: "-Dmaven.repo.local=$CI_PROJECT_DIR/.m2/repository"
+  cache:
+    key:
+      files: [pom.xml]
+    paths: [.m2/]
+
+# Compila, testa e mede. Já para aqui com checkstyle, duplicação, SpotBugs ou cobertura baixa, com a mensagem de cada um.
+testes:
+  extends: .maven
+  timeout: 30 minutes
+  script:
+    # O bom.json é a lista exata de dependências, com as indiretas, que o job dependencias lê.
+    - ./mvnw -B -ntp verify org.cyclonedx:cyclonedx-maven-plugin:2.9.1:makeBom -DoutputFormat=json -DoutputName=bom
+  artifacts:
+    when: always
+    expire_in: 2 weeks
+    paths: [target/surefire-reports/, target/failsafe-reports/, target/site/jacoco/, target/checkstyle-result.xml, target/cpd.xml, target/spotbugsXml.xml, target/bom.json]
+    reports:
+      junit: [target/surefire-reports/TEST-*.xml, target/failsafe-reports/TEST-*.xml]
+      coverage_report:
+        coverage_format: jacoco
+        path: target/site/jacoco/jacoco.xml
+
+# Estraga o código de propósito, uma mudança por vez, e vê se algum teste percebe.
+mutacao:
+  extends: .maven
+  timeout: 40 minutes
+  script:
+    - ./mvnw -B -ntp -Pmutacao test-compile org.pitest:pitest-maven:mutationCoverage
+  artifacts:
+    when: always
+    expire_in: 2 weeks
+    paths: [target/pit-reports/]
+
+dependencias:
+  stage: testes
+  needs: [testes]
+  image:
+    name: ghcr.io/google/osv-scanner:v2.8.1
+    entrypoint: [""]
+  script:
+    # Sai com 1 quando acha qualquer falha; quem decide o que é grave é o julgamento. Outro código é erro de verdade.
+    - /osv-scanner scan source --lockfile target/bom.json --all-packages --format json --output-file osv.json || [ $? -eq 1 ]
+  artifacts:
+    paths: [osv.json]
+
+# Refaz a conta a partir dos relatórios, com os limites daqui e não com os do pom.xml.
+julgamento:
+  stage: julgamento
+  image: python:3.13-alpine
+  needs: [testes, mutacao, dependencias]
+  script:
+    - wget -q -O /tmp/conferir.py "$ESTEIRA/conferir.py"
+    - python3 /tmp/conferir.py .
+  coverage: '/Cobertura de linhas: (\d+\.\d+)%/'

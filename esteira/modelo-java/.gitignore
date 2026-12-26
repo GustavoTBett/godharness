@@ -1,0 +1,6 @@
+target/
+osv.json
+.env
+.idea/
+.vscode/
+*.iml

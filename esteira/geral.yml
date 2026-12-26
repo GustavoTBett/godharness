@@ -1,0 +1,43 @@
+# Esteira do God Harness, parte geral: vale para qualquer projeto. Como usar: esteira/README.md.
+spec:
+  inputs:
+    versao:
+      description: commit do godharness de onde sai tudo, para o projeto não mudar de regra sozinho
+---
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+    - if: $CI_PIPELINE_SOURCE == "web"
+  auto_cancel:
+    on_new_commit: interruptible
+
+stages: [testes, julgamento]
+
+default:
+  interruptible: true
+
+variables:
+  ESTEIRA: "https://raw.githubusercontent.com/GustavoTBett/godharness/$[[ inputs.versao ]]/esteira"
+
+# Senha, token ou chave em qualquer commit da branch, mesmo que já tenha sido apagado depois.
+segredos:
+  stage: testes
+  needs: []
+  image:
+    name: zricethezav/gitleaks:v8.30.1
+    entrypoint: [""]
+  variables:
+    GIT_DEPTH: "0"
+  script:
+    - gitleaks git --no-banner --redact --exit-code 1 .
+
+shell:
+  stage: testes
+  needs: []
+  image: koalaman/shellcheck-alpine:v0.12.0
+  script:
+    # O mvnw e o gradlew são gerados. Os outros scripts, com ou sem .sh no nome, são reconhecidos pela primeira linha.
+    - >-
+      find . -type f -not -path './.git/*' -not -name mvnw -not -name gradlew -exec awk 'FNR == 1 && /^#!.*(ba)?sh( |$)/ { print FILENAME } { exit }' {} \; > /tmp/scripts
+    - test ! -s /tmp/scripts || xargs shellcheck < /tmp/scripts

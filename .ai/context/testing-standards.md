@@ -90,7 +90,7 @@ O Test Plan deve antecipar o comportamento verificável e, quando aplicável, o 
 
 Seguir `.agents/skills/ub-mode/SKILL.md` para os estados dos gates. Cada projeto deve preencher na seção específica abaixo: ferramenta ou equivalente, versão, linguagem/escopo suportado, comando reproduzível, limiar, obrigatoriedade, exclusões justificadas e local da evidência para complexidade/cobertura (CRAP), duplicação e testes de mutação. Os limiares de referência upstream são CRAP por função `< 10` e similaridade de duplicação `< 0.8`; alterações precisam de justificativa. A configuração de mutação deve definir o critério de aprovação e como analisar sobreviventes/equivalentes.
 
-Enquanto não configurado, registrar esse estado, motivo, limitação e próxima ação no Test Plan/Validation Report. Nunca converter indisponibilidade em aprovação. Gate obrigatório ausente ou falhando bloqueia a entrega, salvo exceção expressamente aprovada e registrada; não aplicabilidade precisa de justificativa. O harness genérico não fornece comandos fictícios nem instala Crapper, Dryer ou Mutator.
+Enquanto não configurado, registrar esse estado, motivo, limitação e próxima ação no Test Plan/Validation Report. Nunca converter indisponibilidade em aprovação. Gate obrigatório ausente ou falhando bloqueia a entrega, salvo exceção expressamente aprovada e registrada; não aplicabilidade precisa de justificativa. O harness genérico não fornece comandos fictícios nem instala Crapper, Dryer ou Mutator. Para Java no GitLab, `esteira/README.md` já traz equivalentes configurados (cobertura, duplicação e mutação), que o bootstrap pode adotar.
 
 ---
 
