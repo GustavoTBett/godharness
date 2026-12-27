@@ -152,6 +152,8 @@ bash -n scripts/governance-audit.sh
 scripts/governance-audit.sh --template
 ```
 
+Em cada PR, o GitHub Actions roda os testes, a auditoria e o modelo de Go inteiro (`.github/workflows/conferir.yml`). O modelo de Java ainda é conferido à mão. Em projeto que copiou o harness, esse arquivo não roda e pode ser apagado.
+
 O modo `--template` verifica a estrutura sem concluir o bootstrap; ele não libera desenvolvimento de aplicação. A execução normal, `scripts/governance-audit.sh`, continua exigindo `bootstrap: done`. A leitura do status agora distingue o valor declarado da enumeração de valores possíveis e reprova estados ausentes, inválidos, ambíguos ou em andamento.
 
 ## Padrão de projeto

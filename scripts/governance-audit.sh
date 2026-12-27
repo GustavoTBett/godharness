@@ -60,7 +60,7 @@ case "$bootstrap_status" in
     if [ "$mode" = template ]; then
       echo 'OK: template com bootstrap pending; nao libera desenvolvimento de aplicacao.'
     else
-      echo 'FALHA: bootstrap pendente. Rode $bootstrap-project antes de entregar uma aplicacao.'
+      echo "FALHA: bootstrap pendente. Rode \$bootstrap-project antes de entregar uma aplicacao."
       fail=1
     fi
     ;;
@@ -73,7 +73,7 @@ esac
 echo
 echo "== 1. Numeros de ADR duplicados =="
 if [ -d docs/adr ] && ls docs/adr/ADR-*.md >/dev/null 2>&1; then
-  dupes=$(ls docs/adr | grep -E '^ADR-[0-9]+-' | grep -oE '^ADR-[0-9]+' | sort | uniq -d)
+  dupes=$(find docs/adr -mindepth 1 -maxdepth 1 -printf '%f\n' | grep -E '^ADR-[0-9]+-' | grep -oE '^ADR-[0-9]+' | sort | uniq -d)
   if [ -n "$dupes" ]; then
     echo "FALHA: numero(s) de ADR duplicado(s):"
     for d in $dupes; do
@@ -107,7 +107,7 @@ fi
 
 echo
 echo "== 3. Sufixos inconsistentes em intent/ (underscore em vez de hifen) =="
-bad_suffix=$(ls intent/ 2>/dev/null | grep -E '_(architecture|implementation|business|security|observability)_review\.md$|_impact-analysis\.md$|_impact_analysis\.md$' || true)
+bad_suffix=$(find intent -mindepth 1 -maxdepth 1 -printf '%f\n' 2>/dev/null | sort | grep -E '_(architecture|implementation|business|security|observability)_review\.md$|_impact-analysis\.md$|_impact_analysis\.md$' || true)
 if [ -n "$bad_suffix" ]; then
   echo "FALHA: arquivos com sufixo fora do padrao (deveriam usar hifen e '_impact.md'):"
   echo "$bad_suffix"
@@ -118,7 +118,7 @@ fi
 
 echo
 echo "== 4. Skills em .agents/skills/ ausentes da lista em AGENTS.md =="
-actual_skills=$(ls .agents/skills | sort)
+actual_skills=$(find .agents/skills -mindepth 1 -maxdepth 1 -not -name '.*' -printf '%f\n' | sort)
 listed_skills=$(grep -oE '\$[a-z0-9-]+' AGENTS.md | sed 's/^\$//' | sort -u)
 missing_skills=$(comm -23 <(echo "$actual_skills") <(echo "$listed_skills"))
 if [ -n "$missing_skills" ]; then
