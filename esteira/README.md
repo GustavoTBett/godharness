@@ -69,7 +69,7 @@ govulncheck é o oficial do Go e só acusa o que o projeto usa; go-arch-lint, po
 4. Proteja no repositório: `.gitlab-ci.yml`, `config/` e `conferir`.
 5. Os passos 5 e 6 do Java valem igual.
 
-**Tempo e máquina.** A mutação é o job mais lento, e cresce com o projeto. Teste com prazo apertado falha em máquina cheia: espere pelo acontecimento, e não por um tempo fixo.
+**Tempo e máquina.** A mutação é o job mais lento, e cresce com o projeto: num de 4,7 mil linhas, com 516 defeitos, 4 núcleos e 3 GB, levou 24 minutos (27/12/2026), quase tudo esperando teste que trava ou demora. Teste com prazo apertado falha em máquina cheia: espere pelo acontecimento, e não por um tempo fixo.
 Teste que grava na pasta do projeto deixa a mutação muito mais lenta, porque ela passa a rodar um defeito por vez: use `t.TempDir()`.
 
 **Go novo:** a versão vem da imagem do golangci-lint, em `go.yml`. Falha na biblioteca padrão se resolve atualizando a imagem lá e o commit no projeto.

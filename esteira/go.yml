@@ -58,7 +58,7 @@ falhas:
 # Estraga o código de propósito, uma mudança por vez, e vê se algum teste percebe.
 mutacao:
   extends: .go
-  timeout: 40 minutes
+  timeout: 60 minutes
   variables:
     MUTACAO_AO_MESMO_TEMPO: "2"
     # Fora do projeto, e por isso sem cache entre um pipeline e outro: quando algo é gravado na pasta dele durante os testes,
