@@ -47,6 +47,8 @@ Sem as duas variáveis o job nem aparece. O token fica ao alcance de qualquer c�
 Se o job falhar, o pipeline continua aprovado, só com um aviso amarelo.
 
 ## Projeto que não é um app Java
+Go e Rust ainda não têm esteira própria; o que usar até lá está na seção 8 do [padrão de projeto](../docs/padrao-de-projeto.md).
+
 Inclua só o [`geral.yml`](geral.yml) (segredos e scripts) e acrescente um job com a prova que faz sentido ali. A ideia da mutação vale para qualquer projeto: estrague de propósito e veja se alguém percebe.
 
 ## Junto com o harness

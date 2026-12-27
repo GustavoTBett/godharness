@@ -19,6 +19,7 @@ Depois de confirmar que o bootstrap está concluído, consultar também, conform
 * `.ai/context/architecture.md`
 * `.ai/context/coding-standards.md`
 * `.ai/context/testing-standards.md`
+* `docs/padrao-de-projeto.md`, ao começar ou assumir um projeto, escolher tecnologia ou criar ferramenta nova
 * A skill aplicável em `.agents/skills/<skill>/SKILL.md`
 
 Se houver conflito entre código existente e os documentos oficiais, a ordem de verdade é:
@@ -175,6 +176,10 @@ Toda solicitação que gere Intent deve ser tratada como uma frente isolada.
 Antes de criar uma Intent, toda solicitação passa por uma entrevista de entendimento (`$grilling`, ou `$grill-me` para pedidos não técnicos). Fatos verificáveis no repositório/ferramentas devem ser investigados pelo agente; o usuário só decide o que depende de preferência, prioridade, negócio ou design. Não criar Intent, PRD, Impact Analysis, ADR ou implementação enquanto houver decisão aberta ou sem confirmação de entendimento compartilhado.
 
 Sempre que a conversa tocar em vocabulário de domínio (termos ambíguos, glossário do projeto, `CONTEXT.md`) ou em uma decisão candidata a ADR leve, usar `$domain-modeling` para manter o glossário e as decisões registradas no momento em que se cristalizam — em paralelo às demais etapas, não como substituto delas.
+
+### Bem Feito Antes de Rápido
+
+Seguir [`docs/padrao-de-projeto.md`](docs/padrao-de-projeto.md). Em resumo: procurar o que já existe antes de criar ferramenta; não entregar gambiarra para terminar antes (se não couber, diminuir o escopo); manter o plano em issues e milestones; e atualizar a documentação no mesmo MR.
 
 ### Tickets para Entregas Grandes
 

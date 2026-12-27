@@ -87,6 +87,7 @@ CLAUDE.md                      # ponteiro para AGENTS.md (compat. Claude Code)
 └── (skills de Matt Pocock — ver abaixo)
 
 esteira/                       # CI pronta para projetos que a IA toca sozinha (GitLab + Java)
+docs/padrao-de-projeto.md      # tecnologia, plano, documentação e o que conta como gambiarra: projeto novo ou em andamento
 docs/antes-de-publicar.md      # o que todo projeto precisa ter antes de ir ao ar (privacidade, acessibilidade, backup...)
 docs/adr/                      # Architecture Decision Records + índice
 intent/                        # Intent, PRD, análises e relatórios de cada entrega
@@ -153,9 +154,13 @@ scripts/governance-audit.sh --template
 
 O modo `--template` verifica a estrutura sem concluir o bootstrap; ele não libera desenvolvimento de aplicação. A execução normal, `scripts/governance-audit.sh`, continua exigindo `bootstrap: done`. A leitura do status agora distingue o valor declarado da enumeração de valores possíveis e reprova estados ausentes, inválidos, ambíguos ou em andamento.
 
+## Padrão de projeto
+
+[`docs/padrao-de-projeto.md`](docs/padrao-de-projeto.md) diz como começar um projeto e como assumir um que já existe: procurar ferramenta pronta antes de criar, qual tecnologia usar, o que conta como gambiarra, e como manter o plano e a documentação. O bootstrap usa esse arquivo para recomendar; a decisão continua sua.
+
 ## Filosofia
 
-O processo é o mesmo para qualquer stack — Java, Node, Python, Rust, Flutter, o que for. O que muda é só o conteúdo de `.ai/context/*.md`, preenchido uma vez pelo bootstrap e evoluído ao longo do projeto (por você ou pelas próprias skills de revisão). As skills não sabem qual é a sua stack; elas leem o contexto para descobrir.
+O processo é o mesmo para qualquer stack (o padrão acima recomenda uma, mas não obriga) — Java, Node, Python, Rust, Flutter, o que for. O que muda é só o conteúdo de `.ai/context/*.md`, preenchido uma vez pelo bootstrap e evoluído ao longo do projeto (por você ou pelas próprias skills de revisão). As skills não sabem qual é a sua stack; elas leem o contexto para descobrir.
 
 Alguns princípios que o harness impõe em `AGENTS.md`:
 
