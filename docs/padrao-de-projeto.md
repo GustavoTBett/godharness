@@ -4,6 +4,20 @@ Vale para todo projeto de software que a IA escreve, sozinha ou junto com uma pe
 
 A ideia numa frase: **bem feito vem antes de rápido.** O que é frágil custa mais tarde, e em projeto que ninguém lê linha por linha só aparece quando quebra na mão de quem usa.
 
+## 0. Antes de tudo, discutir a ideia
+Vale para ideia nova, projeto novo e mudança que altera o rumo de um produto. Bug, tarefa pequena e issue já bem escrita não passam por aqui.
+**Nenhum código antes de a pessoa confirmar que o entendimento está fechado.**
+
+1. **Perguntas em rodadas** (skill `grilling`, ou roteiro igual): que problema resolve, para quem, como cada parte deve funcionar e o que fica de fora. Fato que dá para verificar, a IA verifica; à pessoa vão só as decisões, cada uma com uma recomendação.
+2. **Cada escolha com o seu custo:** para as decisões de produto e de técnica, dizer as opções, a vantagem e o problema de cada uma e o que fica difícil de desfazer.
+3. **PRD curto**, na issue ou em `docs/`: problema, usuário, escopo, fora do escopo, critérios de aceite e decisões, com o que foi descartado e por quê.
+4. **Telas, quando houver:** buscar referência em app que já existe e combinar o desenho antes de codar. Serviço pago de referência (Mobbin, por exemplo) só com o ok de quem paga.
+5. **Só então** o plano em issues (seção 4) e a implementação.
+
+Na implementação, um agente principal pode entregar fatias **independentes** a subagentes, cada uma com seus testes, e juntar e revisar o resultado. Fatia que mexe nos mesmos arquivos fica com um agente só. Subagente gasta mais cota: use quando o paralelo compensar.
+
+Ideia que ainda não vai ser feita também passa pelos passos 1 a 3 quando a pessoa pedir, e fica registrada para depois.
+
 ## 1. Antes de criar, procure o que já existe
 Vale para ferramenta, serviço, biblioteca, script e skill. Pare no primeiro que resolve:
 
@@ -62,7 +76,7 @@ Projeto no GitHub usa as issues e milestones de lá, do mesmo jeito.
 Mudou o comportamento, muda a documentação **no mesmo MR**. Andamento não vai para a documentação: fica nas issues.
 
 ## 6. Começando do zero
-1. Fazer a busca da seção 1. Se algo pronto resolve, o projeto acaba aqui.
+1. Discutir a ideia (seção 0) e fazer a busca da seção 1. Se algo pronto resolve, o projeto acaba aqui.
 2. Escolher a tecnologia (seção 2) e escrever o primeiro ADR.
 3. Criar o repositório com `README.md`, `AGENTS.md` e a CI funcionando **antes** da primeira funcionalidade.
 4. Criar as milestones e as issues da primeira etapa.
