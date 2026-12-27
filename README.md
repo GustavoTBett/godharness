@@ -17,7 +17,7 @@
 
 Toda vez que você começa um projeto novo com um agente de IA, a mesma conversa se repete: explicar a stack, as convenções, onde ficam as regras de negócio, como rodar os testes — e depois torcer para que o agente não esqueça nada disso na entrega seguinte, não invente arquitetura, não pule teste, não misture duas mudanças na mesma entrega.
 
-**God Harness** resolve isso de um jeito diferente: em vez de você escrever a documentação de contexto manualmente, o próprio harness te entrevista na primeira execução e gera essa documentação. E, a partir daí, todo pedido de funcionalidade ou correção passa por um processo fixo — entendimento → intenção → requisitos → análise de impacto → revisões → implementação → testes → validação — em vez de o agente sair editando código direto a partir de uma frase solta.
+**God Harness** te entrevista na primeira execução e gera a documentação de contexto. Depois, o `$orchestrator` escolhe o fluxo conforme o escopo e o risco. Projetos novos passam por entendimento, pesquisa de alternativas e PRD. Para mudanças pequenas e claras, a issue ou o pedido guia a entrega e o MR reúne as evidências.
 
 ## Como funciona
 
@@ -29,8 +29,10 @@ flowchart TD
     D --> E["✅ project-status.md → bootstrap: done"]
     B -- "sim" --> E
     E --> F["🧭 $orchestrator coordena<br/>toda entrega nova"]
-    F --> G["Intent → PRD (com $ux-ui quando aplicável)<br/>→ Impact Analysis → Reviews → Implementação"]
-    G --> H["Testes → Revisão técnica → Revisão $ux-ui (quando aplicável)<br/>→ Reintegração → Validation Report"]
+    F --> G["Completo: grilling → Intent → PRD → impacto e revisões"]
+    F --> S["Simplificado: issue ou pedido com escopo e aceite"]
+    G --> H["Implementação → testes → revisão → MR e relatório"]
+    S --> T["Implementação → testes ou verificações → MR com evidências"]
 ```
 
 Nenhuma outra skill roda antes do bootstrap. É a "Regra Zero" de `AGENTS.md`: se `.ai/context/project-status.md` disser `bootstrap: pending`, o agente só pode fazer uma coisa — rodar `$bootstrap-project`.
@@ -94,7 +96,7 @@ intent/                        # Intent, PRD, análises e relatórios de cada en
 scripts/governance-audit.sh    # audita a consistência da governança do repo
 ```
 
-## O fluxo, ponta a ponta
+## Fluxo completo
 
 ```mermaid
 flowchart LR
@@ -115,14 +117,16 @@ flowchart LR
     VAL --> D["🚀 Entrega"]
 ```
 
-Para bugs pequenos e correções de baixo risco, `$orchestrator` define uma **matriz de decisão** com um caminho simplificado (Intent leve → PRD leve → implementação → testes → validação) — o rigor é proporcional ao risco, não burocracia por burocracia.
+## Fluxo simplificado
 
-### UX/UI durante o PRD e após os testes
+Para bug pontual, ajuste pequeno ou refatoração local de baixo risco, use o escopo e o aceite da issue ou do pedido. Esclareça só as dúvidas que mudam o resultado, implemente, revise o diff, rode as verificações pertinentes e registre os resultados no MR. A [Matriz de Decisão](.agents/skills/orchestrator/SKILL.md#matriz-de-decisão) define quando usar o fluxo completo.
+
+### UX/UI antes de implementar e após os testes
 
 Em mudanças que afetam interfaces web ou mobile, inclusive por alterações no backend, o fluxo completo e o simplificado usam [`$ux-ui`](.agents/skills/ux-ui/SKILL.md) em dois momentos.
 
-1. **Antes de fechar o PRD.** Defina jornada, navegação, estados, responsividade e acessibilidade conforme o escopo. Registre as decisões e os critérios de aceite no PRD.
-2. **Após os testes.** Percorra a jornada implementada no ambiente de testes, depois da revisão de implementação quando exigida e antes da reintegração. Corrija os achados do escopo, repita a revisão e os testes afetados e registre as evidências no Validation Report.
+1. **Antes de implementar.** Defina jornada, navegação, estados, responsividade e acessibilidade conforme o escopo. Registre as decisões e os critérios de aceite no PRD do fluxo completo ou na issue ou no pedido do fluxo simplificado.
+2. **Após os testes.** Percorra a jornada implementada no ambiente de testes, depois da revisão de implementação quando exigida e antes da reintegração. Corrija os achados do escopo, repita a revisão e os testes afetados e registre as evidências na validação da entrega.
 
 A skill faz parte do repositório e inclui guias de padrões e verificação. O catálogo Assan é opcional.
 
@@ -130,11 +134,11 @@ A skill faz parte do repositório e inclui guias de padrões e verificação. O 
 
 O harness agora incorpora uma **adaptação local do [ub-mode de unclebob](https://github.com/unclebob/ub-mode)**. O `$orchestrator` aciona `$ub-mode` antes e durante a escrita ou alteração de código, e `$implementation-review` confere sua aplicação e as evidências. A skill também pode ser invocada diretamente, respeitando o bootstrap e as etapas obrigatórias da governança.
 
-A orientação combina implementação em fatias verificáveis, testes de comportamento, correção de causas e refatoração dentro da Intent/PRD. Os padrões oficiais continuam em [coding-standards.md](.ai/context/coding-standards.md), e os comandos e critérios de verificação em [testing-standards.md](.ai/context/testing-standards.md).
+A orientação combina implementação em fatias verificáveis, testes de comportamento, correção de causas e refatoração dentro do escopo registrado. Os padrões oficiais ficam em [coding-standards.md](.ai/context/coding-standards.md), e os comandos e critérios de verificação em [testing-standards.md](.ai/context/testing-standards.md).
 
 Durante o bootstrap, cada projeto define ferramentas compatíveis, versões, comandos, escopo, limiares, obrigatoriedade, exclusões e evidências dos gates de qualidade. As referências de upstream são **Crapper** para CRAP por função (`< 10`), **Dryer** para similaridade de duplicação (`< 0.8`) e **Mutator** para testes de mutação; equivalentes e alterações de limiar precisam de justificativa. Nenhuma dessas ferramentas é instalada pelo harness genérico.
 
-Cada gate recebe estado **aprovado**, **falhou**, **não configurado** ou **não aplicável**, com evidência ou justificativa. Um gate obrigatório ausente ou falho bloqueia a entrega, salvo exceção expressamente aprovada e registrada. Indisponibilidade nunca equivale a aprovação; limitações permanecem no Validation Report. Para documentação sem comportamento executável, a verificação deve corresponder ao artefato, sem testes artificiais.
+Cada gate recebe estado **aprovado**, **falhou**, **não configurado** ou **não aplicável**, com evidência ou justificativa. Um gate obrigatório ausente ou falho bloqueia a entrega, salvo exceção expressamente aprovada e registrada. Registre as limitações na validação do fluxo escolhido. Para documentação sem comportamento executável, use verificações adequadas ao artefato.
 
 A adaptação preserva permissões, credenciais, pendências locais e o fluxo de `$reintegrar-main`; não autoriza instalação de ferramentas, limpeza de worktrees ou refatoração fora do escopo. A [procedência e as diferenças de upstream](.agents/skills/ub-mode/references/upstream.md) registram a revisão consultada e a ausência de declaração de licença identificada nessa revisão. O texto local não é uma cópia integral da skill externa.
 

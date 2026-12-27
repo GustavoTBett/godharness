@@ -5,7 +5,7 @@ Vale para todo projeto de software que a IA escreve, sozinha ou junto com uma pe
 A ideia numa frase: **bem feito vem antes de rápido.** O que é frágil custa mais tarde, e em projeto que ninguém lê linha por linha só aparece quando quebra na mão de quem usa.
 
 ## 0. Antes de tudo, discutir a ideia
-Vale para ideia nova, projeto novo e mudança que altera o rumo de um produto. Bug, tarefa pequena e issue já bem escrita não passam por aqui.
+Vale para ideia nova, projeto novo e mudança que altera o rumo de um produto. Para bug pontual, tarefa pequena ou refatoração local de baixo risco, a issue ou o pedido claro já pode registrar o escopo e o aceite. Siga a [Matriz de Decisão](../.agents/skills/orchestrator/SKILL.md#matriz-de-decisão) para escolher o fluxo.
 **Nenhum código antes de a pessoa confirmar que o entendimento está fechado.**
 
 1. **Perguntas em rodadas** (skill `grilling`, ou roteiro igual): que problema resolve, para quem, como cada parte deve funcionar e o que fica de fora. Fato que dá para verificar, a IA verifica; à pessoa vão só as decisões, cada uma com uma recomendação.

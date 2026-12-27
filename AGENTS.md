@@ -13,6 +13,8 @@ Ler `.ai/context/project-status.md`.
 * Se `bootstrap: pending` ou `bootstrap: in_progress` → **a única ação permitida é executar `$bootstrap-project`**. Nenhuma Intent, PRD, análise ou implementação pode começar. Este repositório ainda é um harness vazio: ele não sabe qual é o projeto, a arquitetura ou a stack.
 * Se `bootstrap: done` → prosseguir normalmente com este documento.
 
+A manutenção autorizada do próprio template segue a seção Auditoria de Governança e preserva `bootstrap: pending`.
+
 Depois de confirmar que o bootstrap está concluído, consultar também, conforme a natureza da tarefa:
 
 * `.ai/context/business.md`
@@ -107,9 +109,11 @@ docs/
 
 ---
 
-## Fluxo Obrigatório
+## Fluxo de Entrega
 
-Toda solicitação de desenvolvimento segue obrigatoriamente (coordenado por `$orchestrator`):
+O `$orchestrator` escolhe o fluxo pela [Matriz de Decisão](.agents/skills/orchestrator/SKILL.md#matriz-de-decisão). Para projeto novo, use o fluxo completo, incluindo `$grilling`, busca por soluções existentes e PRD antes da implementação.
+
+Fluxo completo:
 
 ```text
 IDEIA
@@ -147,15 +151,15 @@ VALIDAÇÃO PRD × ENTREGA ($validate-delivery)
 ENTREGA
 ```
 
-Para bugs pequenos e correções operacionais de baixo risco, `$orchestrator` define uma Matriz de Decisão com um caminho simplificado — o rigor é proporcional ao risco, não burocracia por burocracia.
+Para mudanças pequenas de baixo risco, use a issue ou o pedido como registro de escopo e aceite. A matriz define o caminho até o MR e quando voltar ao fluxo completo.
 
 ### UX/UI em alterações de interface
 
 Use a skill local [`$ux-ui`](.agents/skills/ux-ui/SKILL.md) no fluxo completo e no simplificado sempre que a entrega criar ou alterar uma interface web ou mobile. Isso inclui alterações no backend que mudem o que a pessoa vê ou faz na interface.
 
-1. **Durante o PRD.** Acione a skill antes de fechar o PRD. Registre as decisões e os critérios de aceite sobre jornada, navegação, componentes, estados, responsividade e acessibilidade conforme o escopo.
-2. **Após os testes.** Acione a skill novamente depois da Implementation Review, quando esta for exigida, e antes da reintegração. Percorra a jornada implementada no ambiente de testes a partir do perfil e ponto de entrada definidos no PRD. Corrija os achados do escopo e repita a revisão de UX/UI e os testes e revisões afetados. Se a integração mudar a experiência validada, repita a conferência no candidato final.
-3. **Na validação final.** Registre versão, telas ou rotas, cenários, achados, correções e evidências. Revisão pendente, achado em aberto no escopo ou evidência insuficiente impede a aprovação.
+1. **Antes de implementar.** Acione a skill e registre as decisões e os critérios de aceite sobre jornada, navegação, componentes, estados, responsividade e acessibilidade conforme o escopo. Use o PRD no fluxo completo e a issue ou o pedido no simplificado.
+2. **Após os testes.** Acione a skill novamente depois da Implementation Review, quando esta for exigida, e antes da reintegração. Percorra a jornada implementada no ambiente de testes a partir do perfil e ponto de entrada definidos no aceite da entrega. Corrija os achados do escopo e repita a revisão de UX/UI e os testes e revisões afetados. Se a integração mudar a experiência validada, repita a conferência no candidato final.
+3. **Na validação final.** Registre versão, telas ou rotas, cenários, achados, correções e evidências no local de validação do fluxo. Revisão pendente, achado em aberto no escopo ou evidência insuficiente impede a aprovação.
 
 ---
 
@@ -173,7 +177,7 @@ Toda solicitação que gere Intent deve ser tratada como uma frente isolada.
 
 ### Entendimento Obrigatório
 
-Antes de criar uma Intent, toda solicitação passa por uma entrevista de entendimento (`$grilling`, ou `$grill-me` para pedidos não técnicos). Fatos verificáveis no repositório/ferramentas devem ser investigados pelo agente; o usuário só decide o que depende de preferência, prioridade, negócio ou design. Não criar Intent, PRD, Impact Analysis, ADR ou implementação enquanto houver decisão aberta ou sem confirmação de entendimento compartilhado.
+No fluxo completo, faça a entrevista de entendimento (`$grilling`, ou `$grill-me` para pedidos não técnicos) e confirme o entendimento com o usuário antes de criar a Intent. No fluxo simplificado, siga com a issue ou o pedido claro e esclareça só as dúvidas que afetam o aceite. O agente investiga os fatos verificáveis e leva ao usuário as decisões de preferência, prioridade, negócio ou design.
 
 Sempre que a conversa tocar em vocabulário de domínio (termos ambíguos, glossário do projeto, `CONTEXT.md`) ou em uma decisão candidata a ADR leve, usar `$domain-modeling` para manter o glossário e as decisões registradas no momento em que se cristalizam — em paralelo às demais etapas, não como substituto delas.
 
@@ -191,7 +195,7 @@ Quando houver mais de uma fonte independente para ler ou inspecionar, paraleliza
 
 ### Ordem Mínima Antes de Codar
 
-Antes de qualquer edição de código, o agente deve ter: lido este `AGENTS.md`, identificado o módulo/projeto correto, criado/atualizado Intent, PRD e Impact Analysis, criado ADR quando houver mudança arquitetural, executado Architecture Review. Se qualquer item obrigatório não existir, a implementação deve ser bloqueada.
+Antes de editar código, leia este `AGENTS.md`, identifique o módulo e confirme o escopo e os critérios de aceite do fluxo escolhido. No fluxo completo, conclua Intent, PRD, Impact Analysis, ADR quando aplicável e Architecture Review antes de implementar.
 
 ### Sincronização Obrigatória Antes de Implementar
 
@@ -203,14 +207,14 @@ Antes de iniciar código, migration, teste ou alteração de configuração em q
 4. registrar qualquer mudança local preexistente e preservá-la, sem usar comandos destrutivos;
 5. bloquear a implementação se a sincronização não puder ser concluída com segurança.
 
-A sincronização inicial não substitui a reintegração final (`$reintegrar-main`). Pendências externas à Intent atual não bloqueiam a entrega, mas devem ser preservadas, excluídas do commit e listadas na Validation Report.
+A sincronização inicial ocorre antes da reintegração final (`$reintegrar-main`). Preserve pendências externas ao escopo, deixe-as fora do commit e liste-as no local de validação do fluxo.
 
 ---
 
 <!-- BOOTSTRAP:FLOW-CONFIG -->
 ## Configuração do Fluxo
 
-*(preenchido pelo `$bootstrap-project`: modo padrão — fluxo completo vs. simplificado por tipo de mudança —, rastreador de tickets configurado para `$to-tickets` (arquivos locais ou tracker real), convenção de branch/merge na main, e qualquer regra específica sobre versionamento de credenciais.)*
+*(preenchido pelo `$bootstrap-project`: exigências adicionais do projeto, rastreador de tickets configurado para `$to-tickets` (arquivos locais ou tracker real), convenção de branch/merge na main e regras específicas sobre versionamento de credenciais.)*
 <!-- /BOOTSTRAP:FLOW-CONFIG -->
 
 ---
@@ -247,19 +251,19 @@ Toda alteração estrutural deve possuir migration versionada (ferramenta defini
 
 ## Revisão de Implementação
 
-Toda entrega passa pelas skills `$implementation-review`, `$security-review` e `$observability-review`, validando respectivamente: qualidade técnica/aderência arquitetural; segurança e isolamento; e capacidade de diagnóstico em produção.
+No fluxo completo, execute `$implementation-review`, `$security-review` e `$observability-review`. No simplificado, revise o diff e os riscos pertinentes à entrega, registrando achados e evidências no MR.
 
 ### Padrões de Escrita de Código
 
-Acionar `$ub-mode` antes e durante a escrita ou alteração de código, seguindo `.ai/context/coding-standards.md` e `.ai/context/testing-standards.md`. A skill orienta implementação, testes de comportamento e refatoração dentro da Intent/PRD. Ela complementa a governança; não substitui o bootstrap, as reviews ou a hierarquia de documentos.
+Acionar `$ub-mode` antes e durante a escrita ou alteração de código, seguindo `.ai/context/coding-standards.md` e `.ai/context/testing-standards.md`. A skill orienta implementação, testes de comportamento e refatoração dentro do escopo registrado para a entrega.
 
-`$implementation-review` verifica a aplicação desses padrões e as evidências dos gates configurados. Gate obrigatório não executado ou falhando bloqueia a entrega, salvo exceção expressamente aprovada e registrada. Ferramentas não configuradas ou não aplicáveis devem ter justificativa e limitações registradas; nunca são declaradas aprovadas sem execução.
+A revisão do fluxo escolhido verifica a aplicação desses padrões e as evidências dos gates configurados. Gate obrigatório ausente ou falhando bloqueia a entrega, salvo exceção expressamente aprovada e registrada. Registre justificativas e limitações das ferramentas não configuradas ou não aplicáveis.
 
 ---
 
 ## Validação Final
 
-Toda entrega gera `intent/<slug>_validation_report.md`, usando `.ai/templates/validation_report_template.md`, via `$validate-delivery`. A validação confronta PRD × Código Implementado, item por item.
+Use `$validate-delivery` para conferir a mudança contra os critérios de aceite. No fluxo completo, gere `intent/<slug>_validation_report.md` com o template da entrega. No simplificado, registre no MR o aceite conferido, os testes ou verificações executados e as limitações.
 
 ### Antes de Publicar
 
@@ -285,7 +289,7 @@ O agente deve executar esse script como parte da skill `$validate-delivery` semp
 
 ## Regra Suprema
 
-A verdade do sistema é: Intent → PRD → Código. O código nunca prevalece sobre o PRD.
+O escopo e os critérios de aceite acordados orientam a entrega. Aplique a hierarquia acima aos artefatos do fluxo escolhido.
 
 Toda Intent deve rodar em thread/sessão separada, quando a ferramenta permitir, para evitar perda de contexto.
 
@@ -295,15 +299,11 @@ Toda Intent deve rodar em thread/sessão separada, quando a ferramenta permitir,
 
 Nenhuma entrega é considerada concluída sem:
 
-* Intent criada
-* PRD criado
-* Impact Analysis criado
-* Código implementado
-* Testes implementados e executados
-* Reviews aprovadas (implementação, segurança, observabilidade)
-* Validation Report aprovado
+* Critérios de aceite atendidos conforme o fluxo escolhido
+* Revisões, testes e gates pertinentes executados com evidências
+* Validação registrada no Validation Report (fluxo completo) ou no MR (fluxo simplificado)
 * A entrega numa branch própria, atualizada com a `origin/main` e enviada ao remoto
-* Um MR aberto da branch de entrega para a `main`, com o Validation Report incluído
+* Um MR aberto da branch de entrega para a `main`
 
 O agente nunca faz merge nem push na `main`: o merge do MR é a aprovação do solicitante. Após a conclusão de qualquer entrega, o agente sempre envia a branch de entrega ao remoto, salvo pedido explícito em contrário.
 
@@ -316,9 +316,9 @@ Ao final de qualquer trabalho que tenha alterado código ou artefato de governan
 3. executar novamente as validações proporcionais quando a integração alterar arquivos da entrega;
 4. commitar e enviar a branch de entrega ao remoto;
 5. abrir o MR da branch de entrega para a `main` (ou atualizar o MR já aberto);
-6. registrar no Validation Report a branch de entrega, o SHA de `origin/main` usado, o SHA enviado e o link do MR.
+6. registrar no local de validação do fluxo a branch de entrega, o SHA de `origin/main` usado, o SHA enviado e o link do MR.
 
-Alterações externas à entrega atual não impedem essa reintegração. Elas ficam fora do staging/commit e são listadas na Validation Report como pendências.
+Alterações externas à entrega atual ficam fora do staging/commit e são listadas como pendências no local de validação do fluxo.
 
 Esta regra só pode ser dispensada quando o solicitante pedir expressamente para não reintegrar, não commitar ou não fazer push.
 

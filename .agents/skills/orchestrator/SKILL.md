@@ -1,6 +1,6 @@
 ---
 name: orchestrator
-description: "Coordena o fluxo completo de governança do projeto antes da implementação: entendimento, Intent, PRD, análise de impacto, reviews, testes e validação. Use quando a solicitação mudar produto, código, arquitetura, integrações ou comportamento operacional."
+description: "Escolhe e coordena o fluxo completo ou simplificado. Use quando a solicitação mudar produto, código, arquitetura, integrações ou comportamento operacional."
 ---
 
 # Skill: Orchestrator
@@ -25,7 +25,9 @@ Garantir que toda alteração resolva um problema real, possua documentação ad
 
 ---
 
-## Fluxo Oficial
+## Fluxo Completo
+
+Para projeto novo, siga também a etapa inicial do [padrão de projeto](../../../docs/padrao-de-projeto.md#6-começando-do-zero): pesquise soluções existentes, confirme com a pessoa se vale construir e feche o PRD antes da implementação. Reaproveite o entendimento já confirmado no bootstrap e pergunte só sobre decisões ainda abertas.
 
 ```text
 Solicitação
@@ -164,25 +166,20 @@ Intent atendida, PRD atendido, impactos avaliados, ADR criado quando necessário
 
 ## Matriz de Decisão
 
-As duas chamadas de `$ux-ui` também se aplicam aos caminhos simplificados quando houver impacto na interface. Elaborar o PRD com `$ux-ui` mesmo quando a sequência resumida não listar o documento. Acionar `$ux-ui` novamente após os testes e a Implementation Review, quando exigida, antes da reintegração.
+| Pedido | Fluxo |
+| --- | --- |
+| Projeto novo, funcionalidade nova, mudança de rumo do produto ou mudança arquitetural | Completo, com `$grilling` e PRD. Mudança arquitetural também exige ADR. |
+| Bug pontual, ajuste pequeno ou refatoração local de baixo risco | Simplificado, se o escopo for delimitado, a mudança for reversível e houver critério de aceite verificável. |
+| Impacto relevante ou incerto após investigação | Completo. Inclui impacto em segurança, privacidade, dados persistidos, contratos públicos ou operação em produção. |
 
-### Bug pequeno / correção pontual
+Siga as exigências adicionais do projeto registradas em `AGENTS.md` (seção "Configuração do Fluxo"). Se a investigação revelar impacto maior durante um fluxo simplificado, reclassifique antes de continuar.
 
-Executar: Intent simplificada → PRD simplificado → implementação → testes → `$validate-delivery`. As demais reviews podem ser dispensadas se o risco for baixo — registrar essa decisão no PRD.
+### Fluxo simplificado
 
-### Nova funcionalidade
-
-Executar o fluxo completo.
-
-### Refatoração
-
-Executar: Intent → Impact Analysis → Architecture Review → implementação → testes → `$validate-delivery`.
-
-### Mudança arquitetural
-
-Executar o fluxo completo. ADR obrigatório.
-
-A decisão sobre qual modo usar por padrão para este projeto foi registrada pelo `$bootstrap-project` em `AGENTS.md` (seção "Configuração do Fluxo"); esta matriz é o padrão quando não houver configuração específica.
+1. Aproveite a issue ou o pedido como registro do problema, do escopo e dos critérios de aceite. Investigue os fatos e esclareça só as dúvidas que mudam o resultado esperado. Uma tarefa já clara segue sem entrevista formal. Intent, PRD, análise de impacto, plano de testes e pareceres em arquivos separados ficam reservados ao fluxo completo.
+2. Quando houver impacto na interface, use `$ux-ui` para definir o aceite na issue ou no pedido antes da implementação.
+3. Implemente a mudança e revise o diff. Use `$ub-mode` ao editar código e execute os testes ou verificações pertinentes. Os gates obrigatórios do projeto continuam valendo. Se a interface mudou, confira a jornada implementada após os testes e registre a evidência no MR.
+4. Confira o aceite com `$validate-delivery` e abra o MR com `$reintegrar-main`. Registre escopo, verificações, resultados e limitações na descrição do MR e confirme o envio e a base da branch.
 
 ---
 
@@ -190,9 +187,9 @@ A decisão sobre qual modo usar por padrão para este projeto foi registrada pel
 
 O Orchestrator pode bloquear implementação, exigir ADR, exigir testes, exigir revisão.
 
-## Proibições
+## Condições de Entrega
 
-Nunca implementar sem Intent, sem PRD, aprovar sem testes, aprovar sem validação, ignorar impacto em multi-tenancy (quando aplicável) ou em usuários já em produção.
+Implemente com escopo e critérios de aceite registrados no fluxo escolhido. Exija verificações e evidências pertinentes e avalie o impacto sobre usuários em produção e isolamento de tenants quando aplicável.
 
 ---
 
