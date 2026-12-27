@@ -3,7 +3,7 @@
 Para projeto em que **a IA escreve e ninguém lê linha por linha**. A pergunta que ela responde é: "se o código estivesse errado, algo ficaria vermelho?".
 
 O juiz mora **aqui**, e não no projeto. O projeto aponta para um commit fixo deste repositório, e quem escreve o código lá não tem acesso a este. Baixar um mínimo no `pom.xml`, desligar uma
-ferramenta ou esconder uma classe do relatório não adianta: o [`conferir.py`](conferir.py) refaz a conta a partir dos relatórios, com os limites dele.
+ferramenta ou esconder uma classe do relatório não adianta: o [`conferir.py`](conferir.py) refaz a conta a partir dos relatórios, com os limites dele. Em Go, quem faz isso é o [`conferir_go.py`](conferir_go.py), com os mesmos limites.
 
 ## O que ela exige (Java)
 | Trava | Exige | Por quê |
@@ -46,8 +46,36 @@ Para ligar:
 Sem as duas variáveis o job nem aparece. O token fica ao alcance de qualquer código que rode na `main`, por isso ele só pode servir para enviar análise de um projeto.
 Se o job falhar, o pipeline continua aprovado, só com um aviso amarelo.
 
-## Projeto que não é um app Java
-Go e Rust ainda não têm esteira própria; o que usar até lá está na seção 8 do [padrão de projeto](../docs/padrao-de-projeto.md).
+## O que ela exige (Go)
+As mesmas travas, com ferramentas prontas do mundo Go. O que muda:
+
+| Trava | Ferramenta | Diferença para o Java |
+| --- | --- | --- |
+| Testes | `go test -race`, pelo gotestsum | também acusa corrida entre goroutines, e a ordem é sorteada para mostrar teste que depende de outro |
+| Cobertura | a do próprio Go | 90% dos **comandos**. O Go não mede desvios; quem cobre essa falta é a mutação, que inverte cada condição |
+| Mutação | gremlins | 90%. Prazo (`10 * time.Second`) não conta, porque só um teste que esperasse o tempo passar perceberia |
+| Análise do código | golangci-lint, com gosec, duplicação e formatação | a configuração vem **daqui** ([`golangci.yml`](golangci.yml)); um `.golangci.yml` no projeto não tem efeito |
+| Arquitetura | depguard, dentro do golangci-lint | que pacote pode usar qual fica em `config/arquitetura.yml`, no projeto, e o arquivo é obrigatório |
+| Atalhos | o juiz | nenhum `t.Skip`, `testing.Short`, `//nomutant`, `//line` nem arquivo escondido por `//go:build`. `//nolint` só com o nome da ferramenta e o motivo, e a quantidade aparece no resultado |
+| Dependências | govulncheck | qualquer falha que o código **alcança** e já tem correção, inclusive na biblioteca padrão |
+
+Avaliados e deixados de fora: gobco (desvios), sem versão nova desde março de 2024; go-test-coverage, que faria a conta da cobertura, mas aceita exclusão escrita no próprio código; osv-scanner, porque o
+govulncheck é o oficial do Go e só acusa o que o projeto usa; go-arch-lint, porque o depguard já vem no golangci-lint.
+
+## Projeto novo em Go
+1. Copie o conteúdo de [`modelo-go/`](modelo-go) para o repositório. Ele já passa em tudo.
+2. Troque `exemplo.com.br/app` pelo módulo do projeto (`go.mod`, `config/arquitetura.yml` e os `import`).
+3. No `.gitlab-ci.yml`, troque os dois `VERSAO` pelo commit mais novo deste repositório.
+4. Proteja no repositório: `.gitlab-ci.yml`, `config/` e `conferir`.
+5. Os passos 5 e 6 do Java valem igual.
+
+**Tempo e máquina.** A mutação é o job mais lento, e cresce com o projeto. Teste com prazo apertado falha em máquina cheia: espere pelo acontecimento, e não por um tempo fixo.
+Teste que grava na pasta do projeto deixa a mutação muito mais lenta, porque ela passa a rodar um defeito por vez: use `t.TempDir()`.
+
+**Go novo:** a versão vem da imagem do golangci-lint, em `go.yml`. Falha na biblioteca padrão se resolve atualizando a imagem lá e o commit no projeto.
+
+## Projeto que não é um app Java nem Go
+Rust e TypeScript ainda não têm esteira própria; para Rust, o que usar até lá está na seção 8 do [padrão de projeto](../docs/padrao-de-projeto.md). Num projeto Go com tela em TypeScript, o juiz avisa que não olhou a tela.
 
 Inclua só o [`geral.yml`](geral.yml) (segredos e scripts) e acrescente um job com a prova que faz sentido ali. A ideia da mutação vale para qualquer projeto: estrague de propósito e veja se alguém percebe.
 

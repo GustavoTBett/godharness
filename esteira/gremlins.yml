@@ -1,0 +1,13 @@
+# Defeitos plantados no código Go. Vem de fora do projeto (--config), então um .gremlins.yaml de lá não tem efeito.
+unleash:
+  # Compila uma vez só, com todos os defeitos atrás de uma chave, e liga um de cada vez.
+  schemata: true
+  retry-timed-out: true
+mutants:
+  arithmetic-base: {enabled: true}
+  conditionals-boundary: {enabled: true}
+  conditionals-negation: {enabled: true}
+  increment-decrement: {enabled: true}
+  invert-assignments: {enabled: true}
+  invert-logical: {enabled: true}
+  invert-negatives: {enabled: true}
