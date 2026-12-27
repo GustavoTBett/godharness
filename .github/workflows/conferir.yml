@@ -1,0 +1,53 @@
+# Confere o próprio harness: o juiz da esteira julga os outros projetos, e aqui alguém julga o juiz.
+name: conferir
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: conferir-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  juiz:
+    # Quem copia o harness para um projeto leva este arquivo junto; lá ele não roda.
+    if: github.repository == 'GustavoTBett/godharness'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Testes do juiz e da auditoria
+        run: python3 -B -m unittest discover -s scripts/tests -p 'test_*.py'
+      - name: Auditoria do harness
+        run: scripts/governance-audit.sh --template
+      - name: Scripts
+        run: shellcheck scripts/*.sh esteira/*.sh esteira/modelo-*/conferir
+
+  # O modelo tem que passar com as ferramentas de verdade, na mesma imagem do go.yml.
+  modelo-go:
+    if: github.repository == 'GustavoTBett/godharness'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    container: golangci/golangci-lint:v2.16.0
+    defaults:
+      run:
+        shell: bash
+        working-directory: esteira/modelo-go
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Sem isso, o Go recusa ler a versão do git: no contêiner, a pasta é de outro usuário.
+      - run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+      - run: ../go.sh testes
+      - run: ../go.sh analise
+      - run: ../go.sh falhas
+      - run: ../go.sh mutacao
+      - run: python3 ../conferir_go.py .
