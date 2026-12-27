@@ -96,7 +96,8 @@ Toda linguagem precisa, na CI: formatação, análise estática, testes, cobertu
 | Linguagem | Situação em 27/12/2026 |
 | --- | --- |
 | Java | pronta: `esteira/java.yml` e `esteira/modelo-java/` |
-| Go | **falta fazer.** Até lá, `esteira/geral.yml` mais um job do projeto com `gofmt`, `go vet`, `golangci-lint`, `go test -race` com cobertura e `govulncheck` |
+| Go | pronta: `esteira/go.yml` e `esteira/modelo-go/` |
 | Rust | **falta fazer.** Até lá, `esteira/geral.yml` mais um job com `cargo fmt --check`, `cargo clippy -- -D warnings`, `cargo test` e `cargo audit` |
+| TypeScript | **falta fazer.** Até lá, um job com a compilação em `strict`, ESLint, testes com cobertura e a tela aberta num navegador |
 
-Enquanto o juiz de Go e de Rust não existir, os limites ficam dentro do projeto e quem escreve consegue afrouxá-los: a revisão tem que olhar mudança na CI com atenção.
+Onde ainda não existe juiz, os limites ficam dentro do projeto e quem escreve consegue afrouxá-los: a revisão tem que olhar mudança na CI com atenção.

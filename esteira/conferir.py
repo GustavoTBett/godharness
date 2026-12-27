@@ -169,7 +169,12 @@ def regras(p):
     """Cada regra de docs/REGRAS.md marcada como coberta tem um teste que cita o número dela, e vice-versa."""
     if not p.classes:
         return NAO_SE_APLICA, "ainda não há classe com código"
-    arq = p.raiz / "docs/REGRAS.md"
+    return cruzar_regras(p.raiz, {rn for t in p.testes.values() for nome in re.findall(r"@(?:DisplayName|ParameterizedTest)\s*\(([^)]*)\)", t) for rn in re.findall(r"RN-\d+", nome)})
+
+
+def cruzar_regras(raiz, citadas):
+    """Compara a tabela de docs/REGRAS.md com os números citados nos testes. Serve para qualquer linguagem."""
+    arq = raiz / "docs/REGRAS.md"
     if not arq.exists():
         return FALHOU, "falta docs/REGRAS.md: a tabela das regras de negócio com o estado de cada uma"
     tabela, problemas = {}, []
@@ -181,7 +186,6 @@ def regras(p):
             tabela[m[1]] = estado
             if estado is None:
                 problemas.append(m[1] + " não diz se está coberta ou pendente")
-    citadas = {rn for t in p.testes.values() for nome in re.findall(r"@(?:DisplayName|ParameterizedTest)\s*\(([^)]*)\)", t) for rn in re.findall(r"RN-\d+", nome)}
     problemas += [rn + " está coberta na tabela, mas nenhum teste a cita" for rn, e in tabela.items() if e == "coberta" and rn not in citadas]
     problemas += [rn + " tem teste, mas está pendente na tabela" for rn, e in tabela.items() if e == "pendente" and rn in citadas]
     problemas += [rn + " é citada num teste, mas não está na tabela" for rn in sorted(citadas - set(tabela))]
@@ -237,8 +241,11 @@ TRAVAS = (("Testes", testes), ("Cobertura", cobertura), ("Mutação", mutacao), 
 
 
 def main(raiz="."):
-    p = Projeto(raiz)
-    resultado = [(nome, *trava(p)) for nome, trava in TRAVAS]
+    return julgar(Projeto(raiz), TRAVAS)
+
+
+def julgar(p, travas):
+    resultado = [(nome, *trava(p)) for nome, trava in travas]
     print()
     for nome, estado, detalhe in resultado:
         print("%-18s %-14s %s" % (nome, estado, detalhe))

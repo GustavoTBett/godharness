@@ -1,0 +1,24 @@
+# Que pacote pode usar qual. É aqui que ficam as regras do AGENTS.md que falam de pacotes.
+# Círculo entre pacotes o próprio Go recusa, e o que está em internal/ não sai deste módulo.
+version: "2"
+run:
+  relative-path-mode: gomod
+linters:
+  default: none
+  enable: [depguard]
+  settings:
+    depguard:
+      rules:
+        # Troque "saude" pelo pacote das regras de negócio: ele não conhece web, banco nem o resto do programa.
+        regra-de-negocio:
+          list-mode: lax
+          files: ["**/internal/saude/**"]
+          deny:
+            - {pkg: net/http, desc: regra de negócio não conhece a web}
+            - {pkg: database/sql, desc: regra de negócio não conhece o banco}
+            - {pkg: exemplo.com.br/app/internal/app, desc: quem junta as peças usa a regra; nunca o contrário}
+  exclusions:
+    generated: disable
+issues:
+  max-issues-per-linter: 0
+  max-same-issues: 0

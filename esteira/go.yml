@@ -1,0 +1,78 @@
+# Esteira do God Harness para Go. Já traz a parte geral. Como usar: esteira/README.md.
+spec:
+  inputs:
+    versao:
+      description: commit do godharness de onde sai tudo, para o projeto não mudar de regra sozinho
+---
+include:
+  - remote: "https://raw.githubusercontent.com/GustavoTBett/godharness/$[[ inputs.versao ]]/esteira/geral.yml"
+    inputs:
+      versao: $[[ inputs.versao ]]
+
+# Uma imagem só: a do golangci-lint já traz o Go 1.27.5, o gcc (detector de corrida), o git e o python3.
+.go:
+  stage: testes
+  needs: []
+  image: golangci/golangci-lint:v2.16.0
+  variables:
+    GOTOOLCHAIN: local      # projeto que pede Go mais novo falha com aviso, em vez de baixar outro a cada job
+    GOMODCACHE: "$CI_PROJECT_DIR/.go/mod"
+    GOCACHE: "$CI_PROJECT_DIR/.go/build"
+    GOFLAGS: "-p=2"         # quantos pacotes compila ao mesmo tempo: cabe num runner de 3 GB
+  before_script:
+    - mkdir -p /tmp/esteira
+    - for a in go.sh golangci.yml gremlins.yml conferir.py conferir_go.py; do curl -fsS "$ESTEIRA/$a" -o "/tmp/esteira/$a"; done
+  script:
+    - bash /tmp/esteira/go.sh "$CI_JOB_NAME"
+  cache:
+    key:
+      files: [go.sum]
+      prefix: $CI_JOB_NAME
+    paths: [.go/]
+  artifacts:
+    when: always
+    expire_in: 2 weeks
+    paths: [relatorios/]
+
+# Testes com detector de corrida, em ordem sorteada, e cobertura do projeto inteiro.
+testes:
+  extends: .go
+  timeout: 30 minutes
+  artifacts:
+    reports:
+      junit: relatorios/testes.xml
+      coverage_report:
+        coverage_format: cobertura
+        path: relatorios/cobertura.xml
+
+# Formatação, defeitos comuns, segurança, duplicação e as regras de quem importa quem.
+analise:
+  extends: .go
+  timeout: 15 minutes
+
+# Falha conhecida em dependência ou na biblioteca padrão que o código do projeto alcança.
+falhas:
+  extends: .go
+  timeout: 15 minutes
+
+# Estraga o código de propósito, uma mudança por vez, e vê se algum teste percebe.
+mutacao:
+  extends: .go
+  timeout: 60 minutes
+  variables:
+    MUTACAO_AO_MESMO_TEMPO: "2"
+    # Fora do projeto, e por isso sem cache entre um pipeline e outro: quando algo é gravado na pasta dele durante os testes,
+    # o gremlins passa a testar um defeito por vez, e o job leva muitas vezes mais.
+    GOMODCACHE: /tmp/go-mod
+    GOCACHE: /tmp/go-build
+  cache: []
+
+# Refaz a conta a partir dos relatórios, com os limites daqui.
+julgamento:
+  extends: .go
+  stage: julgamento
+  needs: [testes, analise, falhas, mutacao]
+  cache: []
+  script:
+    - python3 /tmp/esteira/conferir_go.py .
+  coverage: '/Cobertura de linhas: (\d+\.\d+)%/'

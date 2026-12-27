@@ -1,0 +1,5 @@
+relatorios/
+/app
+.env
+.idea/
+.vscode/

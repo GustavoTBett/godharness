@@ -86,7 +86,7 @@ CLAUDE.md                      # ponteiro para AGENTS.md (compat. Claude Code)
 ├── reintegrar-main/
 └── (skills de Matt Pocock — ver abaixo)
 
-esteira/                       # CI pronta para projetos que a IA toca sozinha (GitLab + Java)
+esteira/                       # CI pronta para projetos que a IA toca sozinha (GitLab, com Java ou Go)
 docs/padrao-de-projeto.md      # tecnologia, plano, documentação e o que conta como gambiarra: projeto novo ou em andamento
 docs/antes-de-publicar.md      # o que todo projeto precisa ter antes de ir ao ar (privacidade, acessibilidade, backup...)
 docs/adr/                      # Architecture Decision Records + índice
@@ -138,7 +138,7 @@ Cada gate recebe estado **aprovado**, **falhou**, **não configurado** ou **não
 
 A adaptação preserva permissões, credenciais, pendências locais e o fluxo de `$reintegrar-main`; não autoriza instalação de ferramentas, limpeza de worktrees ou refatoração fora do escopo. A [procedência e as diferenças de upstream](.agents/skills/ub-mode/references/upstream.md) registram a revisão consultada e a ausência de declaração de licença identificada nessa revisão. O texto local não é uma cópia integral da skill externa.
 
-### Esteira: gates prontos para GitLab e Java
+### Esteira: gates prontos para GitLab, em Java e em Go
 
 A pasta [`esteira/`](esteira/README.md) traz os gates já configurados: testes, cobertura, mutação, análise estática, regras de negócio, dependências e segredos. O juiz fica fora do projeto, numa versão fixa, para quem escreve o código não poder afrouxá-lo. Projeto que não usa essa stack continua definindo os próprios gates no bootstrap.
 

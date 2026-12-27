@@ -1,0 +1,65 @@
+# Análise do código Go. Vem de fora do projeto (--config), então um .golangci.yml de lá não tem efeito.
+version: "2"
+
+run:
+  relative-path-mode: gomod
+  modules-download-mode: readonly
+  timeout: 10m
+
+linters:
+  default: standard     # errcheck, govet, ineffassign, staticcheck e unused
+  enable:
+    # erro engolido ou perdido no caminho
+    - errchkjson
+    - errorlint
+    - forcetypeassert
+    - nilerr
+    - nilnesserr
+    # recurso aberto e pedido sem prazo
+    - bodyclose
+    - durationcheck
+    - noctx
+    - rowserrcheck
+    - sqlclosecheck
+    # segurança
+    - gosec
+    # difícil de manter
+    - dupl
+    - exhaustive
+    - gocognit
+    - gocritic
+    - unconvert
+    - unparam
+    - usestdlibvars
+    - wastedassign
+    # testes
+    - thelper
+    - usetesting
+    # aviso calado precisa dizer qual e por quê
+    - nolintlint
+  settings:
+    dupl:
+      threshold: 100
+    exhaustive:
+      default-signifies-exhaustive: true
+    gocognit:
+      min-complexity: 20
+    nolintlint:
+      allow-unused: false
+      require-explanation: true
+      require-specific: true
+  exclusions:
+    generated: disable  # senão bastaria escrever "Code generated" no topo para o arquivo sumir da análise
+    rules:
+      # Teste repete estrutura e usa arquivo e endereço de mentira de propósito.
+      - path: _test\.go$
+        linters: [dupl, errchkjson, gocognit, gosec, noctx, unparam]
+
+formatters:
+  enable: [gofmt, goimports]
+  exclusions:
+    generated: disable
+
+issues:
+  max-issues-per-linter: 0
+  max-same-issues: 0
