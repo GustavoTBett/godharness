@@ -39,7 +39,8 @@ Nunca inventar respostas de negócio, arquitetura ou stack no lugar do usuário.
 1. Ler `.ai/context/project-status.md`.
 2. Ler `.ai/context/business.md` e `.ai/context/architecture.md` para saber se ainda estão no placeholder de bootstrap ou já têm conteúdo real.
 3. Rodar uma varredura rápida do repositório (arquivos de manifesto como `package.json`, `pyproject.toml`, `go.mod`, `pom.xml`, `Gemfile`, `Cargo.toml`, `*.csproj`, pastas de app mobile, `docker-compose.yml`, CI existente) para levantar fatos que não precisam ser perguntados. Isso é investigação do agente, não pergunta ao usuário.
-4. Marcar `project-status.md` como `bootstrap: in_progress`.
+4. Ler `docs/padrao-de-projeto.md`: ele traz a recomendação de tecnologia, plano e documentação. Projeto novo segue a seção 6; projeto em andamento, a seção 7.
+5. Marcar `project-status.md` como `bootstrap: in_progress`.
 
 ### Etapa 1 — Entrevista em rodadas
 
@@ -59,7 +60,9 @@ Os temas obrigatórios a cobrir (adapte a ordem e o agrupamento ao que fizer sen
 #### Bloco 2 — Arquitetura e stack (→ `architecture.md`)
 
 * Estrutura do repositório: monorepo com múltiplos módulos, ou vários repositórios? Se monorepo, quais são as pastas/projetos principais e o papel de cada um?
-* Stack de cada módulo relevante: linguagem, framework, banco de dados, infraestrutura/deploy.
+* O que já existe pronto e resolve o problema, no todo ou em parte (seção 1 do padrão). O agente pesquisa e mostra o resultado; o usuário decide se ainda vale construir.
+* Quem vai mexer no código: só a IA ou também uma pessoa? É o que define a recomendação de tecnologia (seção 2 do padrão).
+* Stack de cada módulo relevante: linguagem, framework, banco de dados, infraestrutura/deploy. Em projeto novo, recomendar conforme o padrão e explicar o motivo; em projeto existente, registrar a que está em uso.
 * Como os módulos se comunicam entre si (API REST, eventos, chamada direta, etc.), se houver mais de um.
 * É multi-tenant? Se sim, qual é o identificador de isolamento (ex.: `tenant_id`, `owner_id`, `organization_id`) e a regra é absoluta (nenhum dado pode atravessar tenants)?
 * Existem convenções de nomenclatura já estabelecidas (ex.: sufixos de classe, padrão de pastas) que devem ser preservadas?
@@ -84,7 +87,7 @@ Os temas obrigatórios a cobrir (adapte a ordem e o agrupamento ao que fizer sen
 #### Bloco 5 — Processo e governança
 
 * O fluxo completo descrito em `AGENTS.md` (Intent → PRD → Impact Analysis → Architecture Review → Business Review → Tickets → Implementação → Testes → Reviews → Reintegração → Validação) deve valer para toda mudança, ou o usuário quer um modo simplificado por padrão para este projeto (ex.: só para mudanças grandes)? Registrar a decisão — o padrão recomendado é: fluxo completo para funcionalidades novas e mudanças arquiteturais, fluxo simplificado (Intent leve → PRD leve → implementação → testes → validação) para bugs pequenos, conforme a Matriz de Decisão do `AGENTS.md`.
-* Rastreador de tickets: arquivos locais em `.scratch/` (padrão) ou um tracker real (GitHub Issues, Linear, etc.)? Isso configura `$to-tickets`.
+* Rastreador de tickets: issues e milestones do repositório (recomendado, seção 4 do padrão), outro tracker, ou arquivos locais em `.scratch/` quando não houver nenhum? Isso configura `$to-tickets`.
 * Convenção de branch e como abrir o MR para a `main` (ferramenta ou comando, quem revisa). A entrega sempre termina em MR; o agente não faz push nem merge na `main`.
 * Existe alguma regra sobre versionamento de credenciais/segredos neste repositório que deva ser deixada explícita em `AGENTS.md` (ex.: "credenciais podem ser versionadas em arquivo local X, nunca remover")?
 
