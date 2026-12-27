@@ -2,7 +2,9 @@
 unleash:
   # Compila uma vez só, com todos os defeitos atrás de uma chave, e liga um de cada vez.
   schemata: true
+  # O que travou roda de novo, sozinho, para não confundir defeito com máquina cheia. O teto impede que cada um leve mais de um minuto.
   retry-timed-out: true
+  timeout-max: 30s
 mutants:
   arithmetic-base: {enabled: true}
   conditionals-boundary: {enabled: true}
