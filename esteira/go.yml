@@ -61,8 +61,11 @@ mutacao:
   timeout: 40 minutes
   variables:
     MUTACAO_AO_MESMO_TEMPO: "2"
-    # Fora do projeto: quando algo é gravado na pasta dele durante os testes, o gremlins passa a testar um defeito por vez.
+    # Fora do projeto, e por isso sem cache entre um pipeline e outro: quando algo é gravado na pasta dele durante os testes,
+    # o gremlins passa a testar um defeito por vez, e o job leva muitas vezes mais.
+    GOMODCACHE: /tmp/go-mod
     GOCACHE: /tmp/go-build
+  cache: []
 
 # Refaz a conta a partir dos relatórios, com os limites daqui.
 julgamento:
