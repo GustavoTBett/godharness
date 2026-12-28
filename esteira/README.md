@@ -52,7 +52,7 @@ As mesmas travas, com ferramentas prontas do mundo Go. O que muda:
 | Trava | Ferramenta | Diferença para o Java |
 | --- | --- | --- |
 | Testes | `go test -race`, pelo gotestsum | também acusa corrida entre goroutines, e a ordem é sorteada para mostrar teste que depende de outro |
-| Cobertura | a do próprio Go | 90% dos **comandos**. O Go não mede desvios; quem cobre essa falta é a mutação, que inverte cada condição |
+| Cobertura | a do próprio Go | 90% dos **comandos do projeto**, incluindo pacotes sem testes. A mutação verifica os desvios |
 | Mutação | gremlins | 90%. Prazo (`10 * time.Second`) não conta, porque só um teste que esperasse o tempo passar perceberia |
 | Análise do código | golangci-lint, com gosec, duplicação e formatação | a configuração vem **daqui** ([`golangci.yml`](golangci.yml)); um `.golangci.yml` no projeto não tem efeito |
 | Arquitetura | depguard, dentro do golangci-lint | que pacote pode usar qual fica em `config/arquitetura.yml`, no projeto, e o arquivo é obrigatório |

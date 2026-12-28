@@ -104,6 +104,27 @@ class JuizGo(unittest.TestCase):
         self.tira("relatorios/cobertura.out")
         self.reprova("Cobertura", "falta o relatório")
 
+    def test_cobertura_conta_so_arquivos_do_projeto(self):
+        propria = "ex.com/p/internal/soma/soma.go:3.29,5.2"
+        dependencia = "ex.com/dependencia/pacote.go:3.29,5.2"
+        modulo_vizinho = "ex.com/p/extensao/modulo.go:3.29,5.2"
+
+        self.cobre(f"{propria} 1 1", f"{dependencia} 99 0", f"{modulo_vizinho} 99 0")
+        self.passa("Cobertura de linhas: 100.0%")
+
+    def test_cobertura_externa_nao_compensa_codigo_proprio_sem_teste(self):
+        propria = "ex.com/p/internal/soma/soma.go:3.29,5.2"
+        dependencia = "ex.com/dependencia/pacote.go:3.29,5.2"
+
+        self.cobre(f"{propria} 1 0", f"{dependencia} 99 1")
+        self.reprova("Cobertura", "0.0% dos comandos")
+
+    def test_cobertura_externa_nao_substitui_arquivo_local_de_mesmo_caminho(self):
+        self.poe("ex.com/dependencia/pacote.go", SOMA)
+        self.cobre("ex.com/p/internal/soma/soma.go:3.29,5.2 1 1",
+                   "ex.com/dependencia/pacote.go:3.29,5.2 9 1")
+        self.reprova("Cobertura", "fora do relatório: ex.com/dependencia/pacote.go")
+
     def test_mutacao(self):
         self.muta(KILLED=9, LIVED=1)
         self.passa("90.0%")

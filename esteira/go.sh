@@ -14,7 +14,7 @@ r=relatorios
 mkdir -p "$r"
 
 golangci() {
-  if golangci-lint version --short 2>/dev/null | grep -qx "$GOLANGCI"; then
+  if [[ "$(golangci-lint version --short 2>/dev/null)" == "$GOLANGCI" ]]; then
     golangci-lint "$@"
   else
     go run "github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v$GOLANGCI" "$@"
@@ -23,9 +23,11 @@ golangci() {
 
 testes() {
   rm -f "$r"/testes.xml "$r"/cobertura.*
-  # coverpkg põe na conta também o pacote que não tem teste nenhum. A ordem sorteada mostra teste que depende de outro.
+  # A lista explícita inclui pacotes sem testes e exclui módulos baixados no cache dentro do projeto.
+  local pacotes
+  pacotes=$(go list ./... | paste -sd, -)
   go run "gotest.tools/gotestsum@$GOTESTSUM" --format pkgname-and-test-fails --junitfile "$r/testes.xml" -- \
-    -race -shuffle=on -count=1 -timeout 10m -covermode=atomic -coverpkg=./... -coverprofile="$r/cobertura.out" ./...
+    -race -shuffle=on -count=1 -timeout 10m -covermode=atomic -coverpkg="$pacotes" -coverprofile="$r/cobertura.out" ./...
   go run "github.com/boumenot/gocover-cobertura@$COBERTURA" < "$r/cobertura.out" > "$r/cobertura.xml"
 }
 
