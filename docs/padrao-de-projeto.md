@@ -111,3 +111,26 @@ Tudo o que roda num servidor vai ao ar pelo fim da pipeline do `main`, sem ningu
 - Voltar atrás é subir a imagem anterior.
 - O que a pipeline não consegue fazer (preparar a máquina) é passo de instalação, uma vez só, escrito e que pode ser repetido.
 
+
+## 10. Código limpo e arquitetura limpa
+Passar nos testes não basta: o código precisa continuar fácil de mudar (pedido do Gustavo em 27/12/2026). Sem revisão humana, o que não for conferido por máquina ou por quem revisa se perde.
+
+**Arquitetura: a dependência aponta para a regra de negócio.**
+- A regra de negócio não conhece web, banco, fila, arquivo nem framework. Quem conhece são as bordas, que a chamam.
+- O que a regra precisa de fora entra por uma interface que ela mesma define, implementada na borda.
+- As peças são montadas num só lugar, na entrada do programa.
+- Pacotes divididos por assunto do negócio, sem ciclo entre eles. `utils`, `common` e `helpers` viram depósito: dê o nome do assunto.
+- **Na medida do projeto:** interface e camada entram quando há uma fronteira real (entrada e saída, ou algo que o teste precisa trocar). Camada que só repassa chamada também é código ruim.
+
+**Código:**
+- Cada função e cada tipo com um motivo para mudar, e um nome que diz o que faz.
+- Regra num lugar só. Erro tratado onde dá para fazer algo com ele, com o contexto junto.
+- Comentário diz o porquê; o que o código faz, o próprio código mostra.
+- Sem código morto nem opção que ninguém usa.
+- O que for mexido sai igual ou melhor. Arrumação grande vai em MR separado da mudança de comportamento.
+
+**Quem confere:**
+- **A CI**, no que dá para medir: direção das dependências (ArchUnit em Java, depguard em Go), ciclo, duplicação e complexidade. A regra de arquitetura do projeto é escrita no primeiro MR, e o limite fica fora do projeto, na [esteira](../esteira/README.md). Afrouxar regra só com uma pessoa.
+- **A revisão da outra IA**, no resto: nome, responsabilidade, camada sem necessidade e a lista acima. Defeito de manutenção é motivo para devolver, como bug.
+
+Segurança continua exigida à parte: análise estática, dependências, segredos e o [`antes-de-publicar.md`](antes-de-publicar.md).
