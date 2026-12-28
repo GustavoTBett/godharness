@@ -115,9 +115,9 @@ Toda funcionalidade nova deve possuir testes (ver `.ai/context/testing-standards
 
 ## Aplicação do ub-mode
 
-Usar `$ub-mode` na escrita e alteração de código e verificar seus resultados em `$implementation-review`. A definição operacional está em `.agents/skills/ub-mode/SKILL.md`; este documento continua sendo a base oficial de padrões do projeto.
+Usar `$ub-mode` na escrita e alteração de código e verificar seus resultados na revisão do fluxo escolhido. A definição operacional está em `.agents/skills/ub-mode/SKILL.md`.
 
-Planejar testes significativos antes de alterar comportamento; registrar no Test Plan uma alternativa quando não houver teste executável honesto. Os gates, comandos e exceções pertencem a `.ai/context/testing-standards.md`; métricas não substituem requisitos, segurança ou legibilidade. Refatorações permanecem limitadas ao escopo da Intent/PRD.
+Planejar testes significativos antes de alterar comportamento. Quando um teste executável for impraticável, registrar a alternativa no Test Plan do fluxo completo ou na validação do MR do fluxo simplificado. As regras dos gates ficam em `.ai/context/testing-standards.md`. Refatorações permanecem limitadas ao escopo acordado.
 
 ---
 

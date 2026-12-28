@@ -1,13 +1,23 @@
 ---
 name: validate-delivery
-description: "Valida uma entrega contra Intent, PRD, Impact Analysis, comportamento implementado, testes e critérios de release. Use ao final de uma mudança, antes de considerar a tarefa concluída."
+description: "Valida uma entrega contra os critérios de aceite do fluxo escolhido e as evidências de verificação. Use ao final de uma mudança."
 ---
 
 # Skill: Validate Delivery
 
 ## Objetivo
 
-Validar se a implementação entregue atende integralmente a Intent, o PRD e os critérios de qualidade do projeto. Esta é a etapa final do processo — nenhuma funcionalidade é considerada concluída sem esta validação.
+Validar se a entrega atende os critérios de aceite e de qualidade do projeto. Confirme o fluxo pela [Matriz de Decisão](../orchestrator/SKILL.md#matriz-de-decisão).
+
+## Fluxo simplificado
+
+1. Compare o diff e o resultado com o escopo e o aceite registrados na issue ou no pedido.
+2. Confira resultados dos testes, verificações adequadas à mudança e gates obrigatórios. Para documentação, use as verificações pertinentes ao artefato. Para mudanças de interface, confira a evidência da jornada após a implementação.
+3. Registre no MR o que foi atendido, os comandos ou evidências com resultados e as limitações. Confirme que o MR aponta para a `main` e que a branch enviada contém a base usada na validação. A descrição do MR é o registro de validação deste fluxo.
+
+## Fluxo completo
+
+As etapas e os artefatos abaixo se aplicam ao fluxo completo.
 
 ## Regra Principal
 
@@ -76,7 +86,7 @@ Intent, PRD, RF, RN, Segurança, Multi-Tenancy (quando aplicável), Build, Teste
 
 ## Critérios de Reprovação
 
-RF ou RN não implementado, build ou testes falhando, aplicação não executada, falha de segurança ou multi-tenancy, ausência de evidências, branch própria não mesclada/publicada.
+RF ou RN não implementado, build ou testes falhando, aplicação não executada quando aplicável, falha de segurança ou multi-tenancy, ausência de evidências ou branch de entrega sem envio/MR.
 
 ## Critérios de Aprovação
 

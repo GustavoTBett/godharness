@@ -86,11 +86,11 @@ Toda execução de teste relevante (especialmente E2E) deve produzir evidências
 
 ## Testes de Comportamento e Gates do ub-mode
 
-O Test Plan deve antecipar o comportamento verificável e, quando aplicável, o ciclo de teste falhando pela causa esperada antes da correção e passando depois dela. Refatorações exigem regressão proporcional ao trecho afetado. Documentação sem comportamento executável recebe revisão e verificação adequada ao artefato, sem testes artificiais.
+Planeje o comportamento verificável e, quando aplicável, o ciclo de teste falhando pela causa esperada antes da correção e passando depois dela. O fluxo completo usa o Test Plan. No simplificado, o aceite da issue ou do pedido orienta os testes e o MR registra a evidência. Refatorações exigem regressão proporcional ao trecho afetado. Documentação sem comportamento executável recebe revisão e verificação adequada ao artefato.
 
 Seguir `.agents/skills/ub-mode/SKILL.md` para os estados dos gates. Cada projeto deve preencher na seção específica abaixo: ferramenta ou equivalente, versão, linguagem/escopo suportado, comando reproduzível, limiar, obrigatoriedade, exclusões justificadas e local da evidência para complexidade/cobertura (CRAP), duplicação e testes de mutação. Os limiares de referência upstream são CRAP por função `< 10` e similaridade de duplicação `< 0.8`; alterações precisam de justificativa. A configuração de mutação deve definir o critério de aprovação e como analisar sobreviventes/equivalentes.
 
-Enquanto não configurado, registrar esse estado, motivo, limitação e próxima ação no Test Plan/Validation Report. Nunca converter indisponibilidade em aprovação. Gate obrigatório ausente ou falhando bloqueia a entrega, salvo exceção expressamente aprovada e registrada; não aplicabilidade precisa de justificativa. O harness genérico não fornece comandos fictícios nem instala Crapper, Dryer ou Mutator. Para Java no GitLab, `esteira/README.md` já traz equivalentes configurados (cobertura, duplicação e mutação), que o bootstrap pode adotar.
+Enquanto não configurado, registrar esse estado, motivo, limitação e próxima ação no local de validação do fluxo. Nunca converter indisponibilidade em aprovação. Gate obrigatório ausente ou falhando bloqueia a entrega, salvo exceção expressamente aprovada e registrada. Justifique quando um gate não se aplica. Para Java no GitLab, `esteira/README.md` já traz equivalentes configurados (cobertura, duplicação e mutação), que o bootstrap pode adotar.
 
 ---
 
@@ -101,9 +101,9 @@ Nenhuma entrega é considerada concluída sem:
 * Build executado quando houver alvo executável ou impacto em seu comportamento/configuração
 * Testes unitários executados quando aplicáveis ao comportamento alterado
 * Testes E2E executados quando aplicável
-* Para alterações exclusivamente documentais sem impacto executável: não aplicabilidades justificadas no Test Plan/Validation Report e verificações dos artefatos executadas; gates obrigatórios pertinentes permanecem exigidos
+* Para alterações exclusivamente documentais sem impacto executável: verificações dos artefatos executadas, itens não aplicáveis justificados no local de validação e gates obrigatórios pertinentes executados
 * Evidências geradas
-* Validation Report aprovado (`$validate-delivery`)
+* Aceite validado no Validation Report (fluxo completo) ou na descrição do MR (fluxo simplificado) via `$validate-delivery`
 
 ---
 

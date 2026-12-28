@@ -86,7 +86,7 @@ Os temas obrigatórios a cobrir (adapte a ordem e o agrupamento ao que fizer sen
 
 #### Bloco 5 — Processo e governança
 
-* O fluxo completo descrito em `AGENTS.md` (Intent → PRD → Impact Analysis → Architecture Review → Business Review → Tickets → Implementação → Testes → Reviews → Reintegração → Validação) deve valer para toda mudança, ou o usuário quer um modo simplificado por padrão para este projeto (ex.: só para mudanças grandes)? Registrar a decisão — o padrão recomendado é: fluxo completo para funcionalidades novas e mudanças arquiteturais, fluxo simplificado (Intent leve → PRD leve → implementação → testes → validação) para bugs pequenos, conforme a Matriz de Decisão do `AGENTS.md`.
+* Aplique a [Matriz de Decisão](../orchestrator/SKILL.md#matriz-de-decisão): fluxo completo em projeto novo e mudanças relevantes, fluxo simplificado em ajustes pontuais de baixo risco. Registre exigências adicionais do projeto quando existirem.
 * Rastreador de tickets: issues e milestones do repositório (recomendado, seção 4 do padrão), outro tracker, ou arquivos locais em `.scratch/` quando não houver nenhum? Isso configura `$to-tickets`.
 * Convenção de branch e como abrir o MR para a `main` (ferramenta ou comando, quem revisa). A entrega sempre termina em MR; o agente não faz push nem merge na `main`.
 * Existe alguma regra sobre versionamento de credenciais/segredos neste repositório que deva ser deixada explícita em `AGENTS.md` (ex.: "credenciais podem ser versionadas em arquivo local X, nunca remover")?
@@ -110,7 +110,7 @@ Reescrever (não apenas anexar) os placeholders:
 
 ### Etapa 4 — Encerramento
 
-Informar ao usuário que o harness está pronto para uso e qual é a próxima ação recomendada (normalmente: descrever a primeira funcionalidade/tarefa e deixar o `$orchestrator` coordenar o fluxo a partir daí).
+Informar ao usuário que o harness está pronto para uso e qual é a próxima ação recomendada. Em projeto novo, seguir o fluxo completo do `$orchestrator` e fechar o PRD antes da primeira implementação, aproveitando a pesquisa de soluções e o entendimento já confirmados neste bootstrap.
 
 ---
 
