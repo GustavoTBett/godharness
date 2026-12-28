@@ -51,6 +51,7 @@ A escolha depende de quem mantém o código.
 - Ficar consultando de tempo em tempo quando existe evento.
 - Desligar teste, baixar limite ou calar o analisador para passar.
 - Entregar "por enquanto assim" sem dizer.
+- Instalar ou atualizar copiando arquivo, com script ou comando à mão no servidor. Quem põe no ar é a pipeline (seção 9).
 
 **Provisório só em emergência**, para algo parado voltar a funcionar. Ele nasce com uma issue que diz o que falta e quando sai, e é contado a quem pediu sem que precise perguntar.
 Se o bem feito não couber no prazo ou no tamanho da entrega, **diminua o escopo, nunca a qualidade.**
@@ -101,3 +102,35 @@ Toda linguagem precisa, na CI: formatação, análise estática, testes, cobertu
 | TypeScript | **falta fazer.** Até lá, um job com a compilação em `strict`, ESLint, testes com cobertura e a tela aberta num navegador |
 
 Onde ainda não existe juiz, os limites ficam dentro do projeto e quem escreve consegue afrouxá-los: a revisão tem que olhar mudança na CI com atenção.
+
+## 9. Deploy sai da pipeline
+Tudo o que roda num servidor vai ao ar pelo fim da pipeline do `main`, sem ninguém copiar arquivo nem rodar comando (pedido do Gustavo em 27/12/2026). O caminho comum basta: a CI testa, monta a imagem de contêiner e atualiza o serviço, que troca o contêiner antigo pelo novo. Não precisa de Terraform para isso. Ficar mais pesado que um script não é motivo para voltar ao script.
+
+- O job de deploy só roda no `main` protegido, num executor que a CI de branch não alcança: quem atualiza serviço tem, na prática, muito poder sobre a máquina.
+- Segredo fica no cofre da CI ou do servidor, nunca na imagem.
+- Voltar atrás é subir a imagem anterior.
+- O que a pipeline não consegue fazer (preparar a máquina) é passo de instalação, uma vez só, escrito e que pode ser repetido.
+
+
+## 10. Código limpo e arquitetura limpa
+Passar nos testes não basta: o código precisa continuar fácil de mudar (pedido do Gustavo em 27/12/2026). Sem revisão humana, o que não for conferido por máquina ou por quem revisa se perde.
+
+**Arquitetura: a dependência aponta para a regra de negócio.**
+- A regra de negócio não conhece web, banco, fila, arquivo nem framework. Quem conhece são as bordas, que a chamam.
+- O que a regra precisa de fora entra por uma interface que ela mesma define, implementada na borda.
+- As peças são montadas num só lugar, na entrada do programa.
+- Pacotes divididos por assunto do negócio, sem ciclo entre eles. `utils`, `common` e `helpers` viram depósito: dê o nome do assunto.
+- **Na medida do projeto:** interface e camada entram quando há uma fronteira real (entrada e saída, ou algo que o teste precisa trocar). Camada que só repassa chamada também é código ruim.
+
+**Código:**
+- Cada função e cada tipo com um motivo para mudar, e um nome que diz o que faz.
+- Regra num lugar só. Erro tratado onde dá para fazer algo com ele, com o contexto junto.
+- Comentário diz o porquê; o que o código faz, o próprio código mostra.
+- Sem código morto nem opção que ninguém usa.
+- O que for mexido sai igual ou melhor. Arrumação grande vai em MR separado da mudança de comportamento.
+
+**Quem confere:**
+- **A CI**, no que dá para medir: direção das dependências (ArchUnit em Java, depguard em Go), ciclo, duplicação e complexidade. A regra de arquitetura do projeto é escrita no primeiro MR, e o limite fica fora do projeto, na [esteira](../esteira/README.md). Afrouxar regra só com uma pessoa.
+- **A revisão da outra IA**, no resto: nome, responsabilidade, camada sem necessidade e a lista acima. Defeito de manutenção é motivo para devolver, como bug.
+
+Segurança continua exigida à parte: análise estática, dependências, segredos e o [`antes-de-publicar.md`](antes-de-publicar.md).
