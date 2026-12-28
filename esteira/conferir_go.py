@@ -83,9 +83,12 @@ def cobertura(p):
     except OSError:
         return FALHOU, "falta o relatório relatorios/cobertura.out"
     # Com -coverpkg o mesmo trecho aparece uma vez por pacote testado: vale o melhor resultado.
+    fontes = {f"{p.modulo}/{p.nome(a)}": p.nome(a) for a in p.fontes}
     trechos = {}
     for m in re.finditer(r"^(\S+):(\d+\.\d+,\d+\.\d+) (\d+) (\d+)$", texto, flags=re.M):
-        arq = m[1].removeprefix(p.modulo + "/")
+        arq = fontes.get(m[1])
+        if arq is None:
+            continue
         antes = trechos.get((arq, m[2]), (0, False))
         trechos[arq, m[2]] = (int(m[3]), antes[1] or int(m[4]) > 0)
     total, faltam = sum(n for n, _ in trechos.values()), Counter()
