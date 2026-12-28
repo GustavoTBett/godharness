@@ -51,6 +51,7 @@ A escolha depende de quem mantém o código.
 - Ficar consultando de tempo em tempo quando existe evento.
 - Desligar teste, baixar limite ou calar o analisador para passar.
 - Entregar "por enquanto assim" sem dizer.
+- Instalar ou atualizar copiando arquivo, com script ou comando à mão no servidor. Quem põe no ar é a pipeline (seção 9).
 
 **Provisório só em emergência**, para algo parado voltar a funcionar. Ele nasce com uma issue que diz o que falta e quando sai, e é contado a quem pediu sem que precise perguntar.
 Se o bem feito não couber no prazo ou no tamanho da entrega, **diminua o escopo, nunca a qualidade.**
@@ -101,3 +102,12 @@ Toda linguagem precisa, na CI: formatação, análise estática, testes, cobertu
 | TypeScript | **falta fazer.** Até lá, um job com a compilação em `strict`, ESLint, testes com cobertura e a tela aberta num navegador |
 
 Onde ainda não existe juiz, os limites ficam dentro do projeto e quem escreve consegue afrouxá-los: a revisão tem que olhar mudança na CI com atenção.
+
+## 9. Deploy sai da pipeline
+Tudo o que roda num servidor vai ao ar pelo fim da pipeline do `main`, sem ninguém copiar arquivo nem rodar comando (pedido do Gustavo em 27/12/2026). O caminho comum basta: a CI testa, monta a imagem de contêiner e atualiza o serviço, que troca o contêiner antigo pelo novo. Não precisa de Terraform para isso. Ficar mais pesado que um script não é motivo para voltar ao script.
+
+- O job de deploy só roda no `main` protegido, num executor que a CI de branch não alcança: quem atualiza serviço tem, na prática, muito poder sobre a máquina.
+- Segredo fica no cofre da CI ou do servidor, nunca na imagem.
+- Voltar atrás é subir a imagem anterior.
+- O que a pipeline não consegue fazer (preparar a máquina) é passo de instalação, uma vez só, escrito e que pode ser repetido.
+
