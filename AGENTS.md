@@ -177,7 +177,7 @@ Toda solicitação que gere Intent deve ser tratada como uma frente isolada.
 
 ### Entendimento Obrigatório
 
-No fluxo completo, faça a entrevista de entendimento (`$grilling`, ou `$grill-me` para pedidos não técnicos) e confirme o entendimento com o usuário antes de criar a Intent. No fluxo simplificado, siga com a issue ou o pedido claro e esclareça só as dúvidas que afetam o aceite. O agente investiga os fatos verificáveis e leva ao usuário as decisões de preferência, prioridade, negócio ou design.
+No fluxo completo, faça a entrevista de entendimento (`$grilling`, ou `$grill-me` para pedidos não técnicos) e confirme o entendimento com o usuário antes de criar a Intent. No fluxo simplificado, siga com a issue ou o pedido claro e esclareça só as dúvidas que afetam o aceite. Issue derivada de um PRD já confirmado não repete a entrevista, a Intent nem o PRD. O agente investiga os fatos verificáveis e leva ao usuário as decisões de preferência, prioridade, negócio ou design.
 
 Sempre que a conversa tocar em vocabulário de domínio (termos ambíguos, glossário do projeto, `CONTEXT.md`) ou em uma decisão candidata a ADR leve, usar `$domain-modeling` para manter o glossário e as decisões registradas no momento em que se cristalizam — em paralelo às demais etapas, não como substituto delas.
 

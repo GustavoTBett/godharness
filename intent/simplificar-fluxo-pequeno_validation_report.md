@@ -6,6 +6,7 @@ Gustavo autorizou ajustar o template para manter o `grilling` e o PRD em projeto
 
 - **Projeto novo.** O fluxo completo mantém a pesquisa de soluções existentes, o entendimento confirmado com `grilling` e o PRD antes de implementar. O entendimento já confirmado no bootstrap pode ser reaproveitado.
 - **Mudança pequena de baixo risco.** A issue ou o pedido claro registra escopo e aceite. O MR reúne a revisão do diff, os resultados dos testes e as verificações pertinentes. Mudança com impacto relevante volta ao fluxo completo.
+- **Issue de um PRD já confirmado.** Segue sem repetir entrevista, Intent ou PRD, com testes, gates e revisões conforme o risco. Decisão fora do PRD volta à pessoa.
 - **Consistência.** Conferidos o `AGENTS.md`, a matriz do `orchestrator`, o README e as instruções de bootstrap, implementação, testes, validação e reintegração para os dois caminhos, incluindo uma correção pontual de interface.
 
 ## Evidências

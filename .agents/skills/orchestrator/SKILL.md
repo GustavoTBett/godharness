@@ -168,9 +168,10 @@ Intent atendida, PRD atendido, impactos avaliados, ADR criado quando necessário
 
 | Pedido | Fluxo |
 | --- | --- |
-| Projeto novo, funcionalidade nova, mudança de rumo do produto ou mudança arquitetural | Completo, com `$grilling` e PRD. Mudança arquitetural também exige ADR. |
+| Projeto novo, funcionalidade nova ainda sem PRD confirmado, mudança de rumo do produto ou mudança arquitetural | Completo, com `$grilling` e PRD. Mudança arquitetural também exige ADR. |
+| Issue com escopo e aceite claros, derivada de um PRD já confirmado pela pessoa | Continua a entrega desse PRD, sem repetir `$grilling`, Intent nem PRD. Mantém testes, gates e as revisões que o risco da fatia pedir. Decisão que o PRD não cobre volta à pessoa. |
 | Bug pontual, ajuste pequeno ou refatoração local de baixo risco | Simplificado, se o escopo for delimitado, a mudança for reversível e houver critério de aceite verificável. |
-| Impacto relevante ou incerto após investigação | Completo. Inclui impacto em segurança, privacidade, dados persistidos, contratos públicos ou operação em produção. |
+| Impacto relevante ou incerto após investigação, ainda não tratado no PRD confirmado | Completo. Inclui impacto em segurança, privacidade, dados persistidos, contratos públicos ou operação em produção. |
 
 Siga as exigências adicionais do projeto registradas em `AGENTS.md` (seção "Configuração do Fluxo"). Se a investigação revelar impacto maior durante um fluxo simplificado, reclassifique antes de continuar.
 
