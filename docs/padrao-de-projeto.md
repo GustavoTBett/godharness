@@ -14,7 +14,7 @@ Vale para ideia nova, projeto novo e mudança que altera o rumo de um produto. P
 4. **Telas, quando houver:** buscar referência em app que já existe e combinar o desenho antes de codar. Serviço pago de referência (Mobbin, por exemplo) só com o ok de quem paga.
 5. **Só então** o plano em issues (seção 4) e a implementação.
 
-Na implementação, um agente principal pode entregar fatias **independentes** a subagentes, cada uma com seus testes, e juntar e revisar o resultado. Fatia que mexe nos mesmos arquivos fica com um agente só. Subagente gasta mais cota: use quando o paralelo compensar.
+Na implementação, um agente principal pode entregar fatias **independentes** a subagentes, cada uma com seus testes, e juntar e revisar o resultado. Fatia que mexe nos mesmos arquivos fica com um agente só. Subagente gasta mais cota: use quando o paralelo compensar. A função de cada um está nos [perfis de agentes](perfis/README.md).
 
 Ideia que ainda não vai ser feita também passa pelos passos 1 a 3 quando a pessoa pedir, e fica registrada para depois.
 

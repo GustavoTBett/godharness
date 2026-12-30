@@ -22,6 +22,7 @@ Depois de confirmar que o bootstrap está concluído, consultar também, conform
 * `.ai/context/coding-standards.md`
 * `.ai/context/testing-standards.md`
 * `docs/padrao-de-projeto.md`, ao começar ou assumir um projeto, escolher tecnologia ou criar ferramenta nova
+* `docs/perfis/README.md`, antes de delegar trabalho a outros agentes
 * A skill aplicável em `.agents/skills/<skill>/SKILL.md`
 
 Se houver conflito entre código existente e os documentos oficiais, a ordem de verdade é:
