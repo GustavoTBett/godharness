@@ -23,6 +23,9 @@ ferramenta ou esconder uma classe do relatório não adianta: o [`conferir.py`](
 
 Relatório que falta reprova. "Não olhei" nunca vira "está tudo bem".
 
+**A mutação só roda em MR que muda algum arquivo que não seja `.md`** (e em pipeline aberto à mão, em Build > Pipelines). É o job mais demorado, e gastava metade do tempo da CI, em parte repetindo no `main` o que o MR já tinha medido.
+Nos outros pipelines o juiz mostra "não se aplica". O resto roda sempre. O que se perde: dois MRs aprovados separados podem, juntos, deixar um trecho mal testado no `main`, e só o próximo MR de código vai acusar.
+
 ### Arquitetura em Java: o que é borda
 O juiz lê o código compilado com as regras de [`Arquitetura.java`](Arquitetura.java), que não estão no projeto. Apagar o `ArquiteturaTest` de lá não muda o resultado.
 

@@ -11,7 +11,7 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-from conferir import FALHOU, LINHAS, MUTACAO, NAO_SE_APLICA, OK, cruzar_regras, julgar, ler_xml
+from conferir import FALHOU, LINHAS, MUTACAO, NAO_SE_APLICA, OK, cruzar_regras, julgar, ler_xml, sem_mutacao
 
 # Sistemas e arquiteturas que podem aparecer num //go:build. Outra marca tira o arquivo da compilação, e com isso da conta.
 PLATAFORMAS = {"linux", "darwin", "windows", "freebsd", "unix", "amd64", "arm64", "cgo"}
@@ -116,7 +116,7 @@ def mutacao(p):
         return NAO_SE_APLICA, "ainda não há função com código"
     dados = p.json("mutacao.json")
     if dados is None:
-        return FALHOU, "falta o relatório relatorios/mutacao.json"
+        return sem_mutacao("relatorios/mutacao.json")
     # NOT VIABLE nem compilou: não é defeito possível. Todo o resto entra, inclusive o que uma marca no código escondeu (SKIPPED).
     todas = [(m["status"], "%s:%s %s" % (arq["file_name"], m["line"], m["type"].lower().replace("_", " ")))
              for arq in dados.get("files") or [] for m in arq.get("mutations") or [] if m["status"] != "NOT VIABLE" and not prazo(m)]
