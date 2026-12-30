@@ -130,7 +130,7 @@ Passar nos testes não basta: o código precisa continuar fácil de mudar (pedid
 - O que for mexido sai igual ou melhor. Arrumação grande vai em MR separado da mudança de comportamento.
 
 **Quem confere:**
-- **A CI**, no que dá para medir: direção das dependências (ArchUnit em Java, depguard em Go), ciclo, duplicação e complexidade. A regra de arquitetura do projeto é escrita no primeiro MR, e o limite fica fora do projeto, na [esteira](../esteira/README.md). Afrouxar regra só com uma pessoa.
-- **A revisão da outra IA**, no resto: nome, responsabilidade, camada sem necessidade e a lista acima. Defeito de manutenção é motivo para devolver, como bug.
+- **A CI**, no que dá para medir: direção das dependências (ArchUnit em Java, depguard em Go), ciclo, duplicação e complexidade. Em Java, as regras comuns de arquitetura e os limites ficam fora do projeto, na [esteira](../esteira/README.md). A regra própria do projeto é escrita no primeiro MR. Afrouxar regra só com uma pessoa.
+- **A revisão da outra IA**, no resto: nome, responsabilidade, camada sem necessidade e a lista acima, que está em forma de perguntas na skill [`implementation-review`](../.agents/skills/implementation-review/SKILL.md#lista-de-manutenção). Defeito de manutenção é motivo para devolver, como bug.
 
 Segurança continua exigida à parte: análise estática, dependências, segredos e o [`antes-de-publicar.md`](antes-de-publicar.md).

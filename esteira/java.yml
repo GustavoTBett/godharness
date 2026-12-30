@@ -31,7 +31,7 @@ testes:
   artifacts:
     when: always
     expire_in: 2 weeks
-    paths: [target/surefire-reports/, target/failsafe-reports/, target/site/jacoco/, target/checkstyle-result.xml, target/cpd.xml, target/spotbugsXml.xml, target/bom.json]
+    paths: [target/surefire-reports/, target/failsafe-reports/, target/site/jacoco/, target/checkstyle-result.xml, target/cpd.xml, target/spotbugsXml.xml, target/bom.json, target/classes/]
     reports:
       junit: [target/surefire-reports/TEST-*.xml, target/failsafe-reports/TEST-*.xml]
       coverage_report:
@@ -49,6 +49,21 @@ mutacao:
     expire_in: 2 weeks
     paths: [target/pit-reports/]
 
+# As regras comuns de arquitetura e os limites de tamanho e complexidade. Sem Maven e sem o cache do projeto: nada de lá muda o que roda aqui.
+arquitetura:
+  stage: testes
+  needs: [testes]
+  image: maven:3.9-eclipse-temurin-21
+  timeout: 10 minutes
+  script:
+    - mkdir -p /tmp/esteira
+    - for a in java.sh Arquitetura.java complexidade.xml; do curl -fsS "$ESTEIRA/$a" -o "/tmp/esteira/$a" || exit 1; done
+    - bash /tmp/esteira/java.sh
+  artifacts:
+    when: always
+    expire_in: 2 weeks
+    paths: [target/juiz/]
+
 dependencias:
   stage: testes
   needs: [testes]
@@ -65,7 +80,7 @@ dependencias:
 julgamento:
   stage: julgamento
   image: python:3.13-alpine
-  needs: [testes, mutacao, dependencias]
+  needs: [testes, mutacao, arquitetura, dependencias]
   script:
     - wget -q -O /tmp/conferir.py "$ESTEIRA/conferir.py"
     - python3 /tmp/conferir.py .

@@ -12,6 +12,8 @@ ferramenta ou esconder uma classe do relatório não adianta: o [`conferir.py`](
 | Cobertura | 90% das linhas e 85% dos desvios, com todas as classes na conta | mostra o que nenhum teste toca |
 | Mutação | 90% dos defeitos plantados são percebidos (PIT) | cobertura diz que a linha rodou; mutação diz que o teste perceberia o erro |
 | Análise do código | zero achado de Checkstyle, duplicação e SpotBugs com FindSecBugs | defeito e falha de segurança comuns, **antes** do merge |
+| Arquitetura | regra de negócio não usa web, banco, framework nem borda; pacotes sem círculo; injeção pelo construtor; exceção com tipo próprio | é o que mantém o código fácil de mudar e de testar |
+| Complexidade | método com até 10 caminhos, 30 linhas, 4 parâmetros e 4 níveis de aninhamento; arquivo com até 300 linhas | código que não cabe na cabeça esconde erro |
 | Atalhos | nenhum `@Disabled`, `NOPMD`, `skipTests`, exclusão nova | é por onde se passa sem consertar |
 | Regras de negócio | cada regra de `docs/REGRAS.md` tem um teste que cita o número dela | liga o que foi pedido ao que foi provado |
 | Tela | projeto com página tem teste que a abre num navegador (`*E2ETest`) | a tela é o que a pessoa usa |
@@ -20,6 +22,20 @@ ferramenta ou esconder uma classe do relatório não adianta: o [`conferir.py`](
 | Scripts | shellcheck limpo | |
 
 Relatório que falta reprova. "Não olhei" nunca vira "está tudo bem".
+
+### Arquitetura em Java: o que é borda
+O juiz lê o código compilado com as regras de [`Arquitetura.java`](Arquitetura.java), que não estão no projeto. Apagar o `ArquiteturaTest` de lá não muda o resultado.
+
+**Tudo é regra de negócio, menos as bordas**, e o projeto não tem onde declarar exceção. São borda a classe `*Application` da raiz e os pacotes chamados `web`, `banco`, `fila`, `arquivo`, `integracao`, `comando` ou `config`, em qualquer nível abaixo da raiz (`pedido.banco`, por exemplo).
+- Em Spring, isso quer dizer: `@Entity`, `@Repository`, `@Service` e `@Component` só nas bordas. A regra de negócio é uma classe Java comum, e quem a transforma em bean é um `@Bean` em `config`.
+- O que a regra precisa do banco ou da web entra por uma interface que ela define e a borda implementa.
+- Leitura de arquivo e biblioteca que não seja de web, banco, fila ou framework não são barradas: ficam para a revisão. Pôr regra de negócio dentro de uma borda também.
+
+As regras que são só do projeto continuam no `ArquiteturaTest` dele. Os limites de complexidade ficam em [`complexidade.xml`](complexidade.xml) e valem para código e testes.
+
+Avaliado e deixado de fora: o plugin de ArchUnit para Maven, porque roda pelo `pom.xml`, que é do projeto, e as regras próprias ainda pediriam uma classe nossa.
+
+**Ao atualizar o commit da esteira num projeto que já existe**, copie também o [`conferir`](modelo-java/conferir) novo. Sem isso, a CI funciona, mas o `./conferir` acusa relatório faltando.
 
 ## Projeto novo em Java
 1. Copie o conteúdo de [`modelo-java/`](modelo-java) para o repositório. Ele já passa em tudo.
@@ -89,3 +105,4 @@ e a esteira é o conjunto de gates que o [`testing-standards.md`](../.ai/context
 - Mutação não roda em código que só teste de integração toca: ele conta como não percebido. Ponha a regra em classe que dá para testar sozinha.
 
 Testes do juiz: `python3 -B -m unittest discover -s scripts/tests -p 'test_*.py'`.
+Os que plantam violações de verdade no juiz de Java pedem Java 21: `python3 -B -m unittest discover -s scripts/tests_java`.

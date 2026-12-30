@@ -30,6 +30,25 @@ jobs:
       - name: Scripts
         run: shellcheck scripts/*.sh esteira/*.sh esteira/modelo-*/conferir
 
+  # O modelo Java passa no próprio build e nas regras de fora, e cada violação plantada é reprovada.
+  modelo-java:
+    if: github.repository == 'GustavoTBett/godharness'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Java 21, que já vem na máquina
+        run: |
+          echo "JAVA_HOME=$JAVA_HOME_21_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_21_X64/bin" >> "$GITHUB_PATH"
+      - name: Build do modelo
+        working-directory: esteira/modelo-java
+        run: ./mvnw -B -ntp verify
+      - name: Violações plantadas
+        run: python3 -B -m unittest discover -s scripts/tests_java
+
   # O modelo tem que passar com as ferramentas de verdade, na mesma imagem do go.yml.
   modelo-go:
     if: github.repository == 'GustavoTBett/godharness'

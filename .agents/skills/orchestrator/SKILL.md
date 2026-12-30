@@ -179,7 +179,7 @@ Siga as exigências adicionais do projeto registradas em `AGENTS.md` (seção "C
 
 1. Aproveite a issue ou o pedido como registro do problema, do escopo e dos critérios de aceite. Investigue os fatos e esclareça só as dúvidas que mudam o resultado esperado. Uma tarefa já clara segue sem entrevista formal. Intent, PRD, análise de impacto, plano de testes e pareceres em arquivos separados ficam reservados ao fluxo completo.
 2. Quando houver impacto na interface, use `$ux-ui` para definir o aceite na issue ou no pedido antes da implementação.
-3. Implemente a mudança e revise o diff. Use `$ub-mode` ao editar código e execute os testes ou verificações pertinentes. Os gates obrigatórios do projeto continuam valendo. Se a interface mudou, confira a jornada implementada após os testes e registre a evidência no MR.
+3. Implemente a mudança e revise o diff, incluindo a [Lista de Manutenção](../implementation-review/SKILL.md#lista-de-manutenção). Use `$ub-mode` ao editar código e execute os testes ou verificações pertinentes. Os gates obrigatórios do projeto continuam valendo. Se a interface mudou, confira a jornada implementada após os testes e registre a evidência no MR.
 4. Confira o aceite com `$validate-delivery` e abra o MR com `$reintegrar-main`. Registre escopo, verificações, resultados e limitações na descrição do MR e confirme o envio e a base da branch.
 
 ---

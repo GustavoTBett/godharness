@@ -4,7 +4,7 @@
         "https://checkstyle.org/dtds/configuration_1_3.dtd">
 <!--
   Só regras que apontam bug ou sujeira de verdade, sem formatação que briga com a IDE. Qualquer violação quebra o build.
-  Os limites de tamanho e complexidade valem para código e testes.
+  Os limites de tamanho e complexidade valem para código e testes. São os mesmos do complexidade.xml da esteira: afrouxar aqui não adianta.
 -->
 <module name="Checker">
     <property name="charset" value="UTF-8"/>
