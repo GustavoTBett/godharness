@@ -57,7 +57,7 @@ falhas:
 
 # Estraga o código de propósito, uma mudança por vez, e vê se algum teste percebe.
 mutacao:
-  extends: .go
+  extends: [.go, .quando-mutacao]
   timeout: 60 minutes
   variables:
     MUTACAO_AO_MESMO_TEMPO: "2"
@@ -69,9 +69,14 @@ mutacao:
 
 # Refaz a conta a partir dos relatórios, com os limites daqui.
 julgamento:
-  extends: .go
+  extends: [.go, .quando-julgamento]
   stage: julgamento
-  needs: [testes, analise, falhas, mutacao]
+  needs:
+    - testes
+    - analise
+    - falhas
+    - job: mutacao
+      optional: true
   cache: []
   script:
     - python3 /tmp/esteira/conferir_go.py .

@@ -2,9 +2,11 @@
 import contextlib
 import io
 import json
+import os
 import sys
 import tempfile
 import unittest
+from unittest import mock
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "esteira"))
@@ -138,6 +140,16 @@ class JuizGo(unittest.TestCase):
         self.reprova("Mutação", "nenhum defeito plantado")
         self.tira("relatorios/mutacao.json")
         self.reprova("Mutação", "falta o relatório")
+
+    def test_mutacao_dispensada(self):
+        with mock.patch.dict(os.environ, MUTACAO="dispensada"):
+            self.muta(KILLED=8, LIVED=2)
+            self.reprova("Mutação")         # se mediu, vale a nota
+            self.tira("relatorios/mutacao.json")
+            self.passa("não medida")
+        for valor in ("exigida", ""):
+            with self.subTest(valor), mock.patch.dict(os.environ, MUTACAO=valor):
+                self.reprova("Mutação", "falta o relatório")
 
     def test_mutacao_em_prazo_nao_conta(self):
         lista = [{"status": s, "line": 4, "column": col, "type": "ARITHMETIC_BASE", "original": o}
