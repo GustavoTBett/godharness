@@ -41,11 +41,12 @@ Arquitetura existente tem prioridade sobre arquitetura idealizada.
 2. **Identificar o módulo/sistema correto** — conferir contra `.ai/context/architecture.md`. Pergunta obrigatória: "a alteração está sendo proposta no lugar certo?"
 3. **Reutilização** — existe implementação semelhante já existente? Reutilização tem prioridade sobre criação.
 4. **Complexidade** — classificar baixa/média/alta; existe solução mais simples?
-5. **Aderência à stack** — validar contra as convenções descritas em `.ai/context/coding-standards.md` (camadas, nomenclatura, framework). Reprovar regra de negócio na camada errada (ex.: em controller/endpoint em vez de serviço).
-6. **Dados/banco** — a alteração exige migration? Existe impacto em performance de consulta?
-7. **Dependências novas** — o problema já pode ser resolvido com o que existe? O ganho compensa o custo? O time consegue manter?
-8. **Débito técnico** — a solução cria débito técnico? Se sim, documentar motivo, impacto e prazo de correção.
-9. **Necessidade de ADR** — ver `.agents/skills/domain-modeling/ADR-FORMAT.md` e a Etapa 4 de `$impact-analysis`.
+5. **Direção das dependências** — a regra de negócio não conhece web, banco, fila, arquivo nem framework; o que ela precisa de fora entra por interface própria; pacotes por assunto, sem ciclo; nenhuma camada que só repassa chamada (seção 10 do [padrão de projeto](../../../docs/padrao-de-projeto.md#10-código-limpo-e-arquitetura-limpa)).
+6. **Aderência à stack** — validar contra as convenções descritas em `.ai/context/coding-standards.md` (camadas, nomenclatura, framework). Reprovar regra de negócio na camada errada (ex.: em controller/endpoint em vez de serviço).
+7. **Dados/banco** — a alteração exige migration? Existe impacto em performance de consulta?
+8. **Dependências novas** — o problema já pode ser resolvido com o que existe? O ganho compensa o custo? O time consegue manter?
+9. **Débito técnico** — a solução cria débito técnico? Se sim, documentar motivo, impacto e prazo de correção.
+10. **Necessidade de ADR** — ver `.agents/skills/domain-modeling/ADR-FORMAT.md` e a Etapa 4 de `$impact-analysis`.
 
 ---
 

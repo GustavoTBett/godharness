@@ -132,6 +132,34 @@ def analise(p):
     return OK, "checkstyle, duplicação e SpotBugs sem achado"
 
 
+def do_juiz(p, relatorio, esperados, ler):
+    """Lê um relatório do java.sh. ler devolve o que foi olhado e o que foi achado. Relatório que falta e arquivo que ele não olhou reprovam."""
+    if not p.fontes:
+        return NAO_SE_APLICA, "ainda não há código"
+    raiz = ler_xml(p.alvo / "juiz" / relatorio)
+    if raiz is None:
+        return FALHOU, "falta o relatório target/juiz/%s: o ./conferir do projeto precisa chamar o java.sh" % relatorio
+    olhados, achados = ler(raiz)
+    faltam = sorted(esperados - olhados)
+    problemas = (["não olhou: " + ", ".join(faltam[:10])] if faltam else []) + (["%d achados: %s" % (len(achados), "; ".join(achados[:15]))] if achados else [])
+    return (FALHOU, "; ".join(problemas)) if problemas else (OK, "%d olhados, nenhum fora das regras do juiz" % len(olhados))
+
+
+def arquitetura(p):
+    """As regras comuns de Arquitetura.java. Elas rodam fora do projeto: apagar ou afrouxar o ArquiteturaTest de lá não muda nada aqui."""
+    classes = {".".join(a.relative_to(p.raiz / "src/main/java").with_suffix("").parts) for a in p.fontes if a.stem not in ("package-info", "module-info")}
+    return do_juiz(p, "arquitetura.xml", classes, lambda raiz: (
+        {c.get("nome") for c in raiz.iter("classe")}, ["%s: %s" % (v.get("regra"), v.get("texto")) for v in raiz.iter("violacao")]))
+
+
+def complexidade(p):
+    """Tamanho e complexidade com os limites de complexidade.xml, e não com os do checkstyle.xml do projeto."""
+    # O Checkstyle escreve o caminho inteiro da máquina; aqui interessa só de src/ em diante.
+    curto = lambda f: "src/" + f.get("name", "").replace("\\", "/").rsplit("/src/", 1)[-1]
+    return do_juiz(p, "complexidade.xml", {p.nome(a) for a in [*p.fontes, *p.testes]}, lambda raiz: (
+        {curto(f) for f in raiz.iter("file")}, ["%s:%s %s" % (curto(f), e.get("line"), e.get("message")) for f in raiz.iter("file") for e in f.iter("error")]))
+
+
 def atalhos(p):
     achados = []
     for arq, texto in {**p.fontes, **p.testes}.items():
@@ -236,7 +264,8 @@ def dependencias(p):
     return (FALHOU, "atualize: " + lista(graves) + aviso) if graves else (OK, "%d olhadas, nenhuma com falha grave que já tenha correção" % olhadas + aviso)
 
 
-TRAVAS = (("Testes", testes), ("Cobertura", cobertura), ("Mutação", mutacao), ("Análise do código", analise), ("Atalhos", atalhos),
+TRAVAS = (("Testes", testes), ("Cobertura", cobertura), ("Mutação", mutacao), ("Análise do código", analise),
+          ("Arquitetura", arquitetura), ("Complexidade", complexidade), ("Atalhos", atalhos),
           ("Regras de negócio", regras), ("Tela", tela), ("Dependências", dependencias))
 
 

@@ -15,6 +15,7 @@ POM = """<project><build><plugins>
 <plugin><artifactId>jacoco-maven-plugin</artifactId><configuration><excludes><exclude>**/*Application.class</exclude></excludes></configuration></plugin>
 <plugin><artifactId>pitest-maven</artifactId><configuration><excludedClasses><param>*Application</param><param>br.x.config.*</param></excludedClasses>
 <excludedTestClasses><param>*IntegrationTest</param></excludedTestClasses></configuration></plugin></plugins></build></project>"""
+FONTES = ["main/java/br/x/Soma.java", "main/java/br/x/AppApplication.java", "main/java/br/x/Item.java", "test/java/br/x/SomaTest.java"]
 TESTE = 'class SomaTest { @Test @DisplayName("RN-01 soma") void sums() { } }'
 
 
@@ -40,6 +41,8 @@ class Juiz(unittest.TestCase):
         self.mutacoes(10, 0)
         for r in ("checkstyle-result.xml", "cpd.xml", "spotbugsXml.xml"):
             self.poe("target/" + r, '<r xmlns="http://x"/>')
+        self.arquitetura("br.x.Soma", "br.x.AppApplication", "br.x.Item")
+        self.complexidade(*FONTES)
         self.poe("osv.json", json.dumps({"results": []}))
         self.poe("target/bom.json", '{"components": []}')
 
@@ -54,6 +57,12 @@ class Juiz(unittest.TestCase):
     def mutacoes(self, pegas, vivas):
         m = "<mutation detected='%s'><mutatedClass>br.x.Soma</mutatedClass><lineNumber>3</lineNumber><description>trocou o retorno</description></mutation>"
         self.poe("target/pit-reports/mutations.xml", "<mutations>" + m % "true" * pegas + m % "false" * vivas + "</mutations>")
+
+    def arquitetura(self, *classes, violacoes=""):
+        self.poe("target/juiz/arquitetura.xml", "<arquitetura>" + "".join('<classe nome="%s"/>' % n for n in classes) + violacoes + "</arquitetura>")
+
+    def complexidade(self, *arquivos, erro=""):
+        self.poe("target/juiz/complexidade.xml", "<checkstyle>" + "".join('<file name="/outra/src/pasta/src/%s">%s</file>' % (a, erro) for a in arquivos) + "</checkstyle>")
 
     def julga(self):
         saida = io.StringIO()
@@ -107,11 +116,32 @@ class Juiz(unittest.TestCase):
         (self.raiz / "target/spotbugsXml.xml").unlink()
         self.reprova("Análise do código", "não rodou: target/spotbugsXml.xml")
 
+    def test_arquitetura(self):
+        self.arquitetura("br.x.Soma", "br.x.AppApplication", "br.x.Item", violacoes='<violacao regra="exceção genérica" texto="em Soma.java:3"/>')
+        self.reprova("Arquitetura", "1 achados: exceção genérica: em Soma.java:3")
+        self.arquitetura("br.x.AppApplication", "br.x.Item")                  # classe tirada da compilação
+        self.reprova("Arquitetura", "não olhou: br.x.Soma")
+        self.poe("src/main/java/br/x/package-info.java", "package br.x;")
+        self.arquitetura("br.x.Soma", "br.x.AppApplication", "br.x.Item")
+        self.complexidade(*FONTES, "main/java/br/x/package-info.java")
+        self.passa("3 olhados")
+        (self.raiz / "target/juiz/arquitetura.xml").unlink()
+        self.reprova("Arquitetura", "falta o relatório target/juiz/arquitetura.xml")
+
+    def test_complexidade(self):
+        self.complexidade(*FONTES[:1], erro='<error line="7" message="Complexidade 11"/>')
+        self.reprova("Complexidade", "src/main/java/br/x/Soma.java:7 Complexidade 11")
+        self.complexidade(*FONTES[:-1])                                       # teste que ficou de fora
+        self.reprova("Complexidade", "não olhou: src/test/java/br/x/SomaTest.java")
+        (self.raiz / "target/juiz/complexidade.xml").unlink()
+        self.reprova("Complexidade", "falta o relatório target/juiz/complexidade.xml")
+
     def test_atalhos_no_codigo(self):
         for ruim in ("@Disabled class B { }", "@Disabled(\"depois\") class B { }", "class B { void a() { assumeTrue(x); } }", "class B { } // NOPMD",
                      "@Generated class B { }", "@lombok.Generated class B { }", "@SuppressFBWarnings(\"X\") class B { }", "@SuppressFBWarnings class B { }"):
             with self.subTest(ruim):
                 self.poe("src/test/java/br/x/B.java", "\n" + ruim)
+                self.complexidade(*FONTES, "test/java/br/x/B.java")
                 self.reprova("Atalhos", "B.java:2")
         for bom in ('class B { /* @Disabled */ String s = "@Disabled"; }', '@SuppressFBWarnings(value = "X", justification = "o arquivo é nosso") class B { }'):
             with self.subTest(bom):

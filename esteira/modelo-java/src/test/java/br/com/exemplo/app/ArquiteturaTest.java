@@ -10,7 +10,10 @@ import com.tngtech.archunit.core.importer.ImportOption;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-/** O desenho do projeto, conferido a cada build. Acrescente aqui as regras do AGENTS.md que falam de pacotes. */
+/**
+ * O desenho do projeto, conferido a cada build. Acrescente aqui as regras do AGENTS.md que falam de pacotes.
+ * As duas abaixo só avisam cedo: quem vale é a esteira, que as confere de fora junto com as outras regras comuns.
+ */
 class ArquiteturaTest {
 
     private static final String BASE = "br.com.exemplo.app";

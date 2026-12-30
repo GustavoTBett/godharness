@@ -40,4 +40,4 @@ Investigue código não coberto, mutantes sobreviventes/equivalentes e código m
 
 Registre decisões, comandos relevantes, resultados e limitações no local de validação do fluxo. Reutilize o mecanismo de delegação apenas quando autorizado no ambiente.
 
-No fluxo completo, execute `$implementation-review` com o diff, Test Plan e evidências dos gates. No simplificado, faça a revisão proporcional do diff e das verificações. A reintegração, commits e push pertencem a `$reintegrar-main`. Preserve worktrees, pendências, credenciais e o escopo da mudança. Remova somente temporários criados pela própria execução e confirmados sem uso.
+No fluxo completo, execute `$implementation-review` com o diff, Test Plan e evidências dos gates. No simplificado, faça a revisão proporcional do diff e das verificações, com a [Lista de Manutenção](../implementation-review/SKILL.md#lista-de-manutenção). A reintegração, commits e push pertencem a `$reintegrar-main`. Preserve worktrees, pendências, credenciais e o escopo da mudança. Remova somente temporários criados pela própria execução e confirmados sem uso.
