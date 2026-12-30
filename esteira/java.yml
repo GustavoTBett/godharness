@@ -40,7 +40,7 @@ testes:
 
 # Estraga o código de propósito, uma mudança por vez, e vê se algum teste percebe.
 mutacao:
-  extends: .maven
+  extends: [.maven, .quando-mutacao]
   timeout: 40 minutes
   script:
     - ./mvnw -B -ntp -Pmutacao test-compile org.pitest:pitest-maven:mutationCoverage
@@ -78,9 +78,15 @@ dependencias:
 
 # Refaz a conta a partir dos relatórios, com os limites daqui e não com os do pom.xml.
 julgamento:
+  extends: .quando-julgamento
   stage: julgamento
   image: python:3.13-alpine
-  needs: [testes, mutacao, arquitetura, dependencias]
+  needs:
+    - testes
+    - job: mutacao
+      optional: true
+    - arquitetura
+    - dependencias
   script:
     - wget -q -O /tmp/conferir.py "$ESTEIRA/conferir.py"
     - python3 /tmp/conferir.py .
