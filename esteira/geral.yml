@@ -20,6 +20,30 @@ default:
 variables:
   ESTEIRA: "https://raw.githubusercontent.com/GustavoTBett/godharness/$[[ inputs.versao ]]/esteira"
 
+# Quando medir a mutação, o job mais demorado: em MR que muda algum arquivo que não seja .md, e em pipeline aberto à mão.
+# No main ela não se repete, porque o MR já mediu. As duas partes abaixo andam juntas: uma cria o job, a outra conta ao juiz.
+.quando-mutacao:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "web"
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+      changes: &nao-e-md      # o GitLab não tem "menos .md": os cinco juntos pegam todo nome que não termina assim
+        - "**/*[!d]"
+        - "**/*[!m]d"
+        - "**/*[!.]md"
+        - "**/d"
+        - "**/md"
+
+# Sem o "dispensada" daqui, relatório de mutação que falta reprova: apagar o job num projeto não passa.
+.quando-julgamento:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "web"
+      variables: {MUTACAO: exigida}
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+      changes: *nao-e-md
+      variables: {MUTACAO: exigida}
+    - when: on_success
+      variables: {MUTACAO: dispensada}
+
 # Senha, token ou chave em qualquer commit da branch, mesmo que já tenha sido apagado depois.
 segredos:
   stage: testes

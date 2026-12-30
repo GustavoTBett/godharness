@@ -2,9 +2,11 @@
 import contextlib
 import io
 import json
+import os
 import sys
 import tempfile
 import unittest
+from unittest import mock
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "esteira"))
@@ -100,6 +102,16 @@ class Juiz(unittest.TestCase):
         self.reprova("Mutação", "Soma:3 trocou o retorno")
         self.mutacoes(0, 0)
         self.reprova("Mutação", "nenhuma mutação")
+
+    def test_mutacao_dispensada(self):
+        with mock.patch.dict(os.environ, MUTACAO="dispensada"):
+            self.mutacoes(8, 2)
+            self.reprova("Mutação")         # se mediu, vale a nota
+            (self.raiz / "target/pit-reports/mutations.xml").unlink()
+            self.passa("não medida")
+        for valor in ("exigida", ""):
+            with self.subTest(valor), mock.patch.dict(os.environ, MUTACAO=valor):
+                self.reprova("Mutação", "falta o relatório")
 
     def test_analise_precisa_ter_rodado(self):
         self.poe("target/spotbugsXml.xml", "<r><BugInstance/></r>")

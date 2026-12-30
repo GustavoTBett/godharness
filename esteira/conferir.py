@@ -8,6 +8,7 @@ Uso: conferir.py [pasta do projeto]     sai com 1 se alguma trava falhar
 """
 import csv
 import json
+import os
 import re
 import sys
 import xml.etree.ElementTree as ET
@@ -100,12 +101,19 @@ def cobertura(p):
     return (OK if passou else FALHOU), detalhe
 
 
+def sem_mutacao(relatorio):
+    """Resultado quando falta o relatório. Só o geral.yml dispensa a medida, com a mesma regra que cria o job; sem isso, reprova."""
+    if os.environ.get("MUTACAO") == "dispensada":
+        return NAO_SE_APLICA, "não medida: só roda em MR que muda mais que .md"
+    return FALHOU, "falta o relatório " + relatorio
+
+
 def mutacao(p):
     if not p.classes:
         return NAO_SE_APLICA, "ainda não há classe com código"
     raiz = ler_xml(p.alvo / "pit-reports/mutations.xml")
     if raiz is None:
-        return FALHOU, "falta o relatório target/pit-reports/mutations.xml"
+        return sem_mutacao("target/pit-reports/mutations.xml")
     todas = [(m.get("detected") == "true", m.findtext("mutatedClass", ""), m.findtext("lineNumber", ""), m.findtext("description", "")) for m in raiz.iter("mutation")]
     if not todas:
         return FALHOU, "nenhuma mutação gerada, e há código: confira targetClasses no pom.xml"
