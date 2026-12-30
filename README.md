@@ -90,6 +90,7 @@ CLAUDE.md                      # ponteiro para AGENTS.md (compat. Claude Code)
 
 esteira/                       # CI pronta para projetos que a IA toca sozinha (GitLab, com Java ou Go)
 docs/padrao-de-projeto.md      # tecnologia, plano, documentação e o que conta como gambiarra: projeto novo ou em andamento
+docs/perfis/                   # dev, qa e infra: a função de cada agente quando um comanda os outros
 docs/antes-de-publicar.md      # o que todo projeto precisa ter antes de ir ao ar (privacidade, acessibilidade, backup...)
 docs/adr/                      # Architecture Decision Records + índice
 intent/                        # Intent, PRD, análises e relatórios de cada entrega
